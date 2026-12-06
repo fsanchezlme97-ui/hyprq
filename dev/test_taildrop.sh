@@ -37,11 +37,18 @@ check "send no llama a tailscale con una carpeta" "$(grep -c 'file cp /' "$T/cal
 "$V" tailscale send portatil "$T/fix/a b.txt"; check "send" "$?" 0
 check "send: orden" "$(grep 'file cp /' "$T/calls")" "file cp $T/fix/a b.txt portatil:"
 
+# Recibir: sin socket de tailscaled espera con «file get --wait»; con él, con curl en la API local
 printf viejo > "$T/home/Descargas/foto.jpg"
-timeout 10 "$V" tailscale receive; check "receive termina con taildropReceive false" "$?" 0
+HQ_TS_SOCK="$T/no-hay" timeout 10 "$V" tailscale receive; check "receive termina con taildropReceive false" "$?" 0
+check "receive (file get --wait)" "$(grep -c 'file get --wait' "$T/calls")" 1
 check "receive no pisa" "$(cat "$T/home/Descargas/foto.jpg")" viejo
 check "receive deja la copia con otro nombre" "$(cat "$T/home/Descargas/foto (1).jpg" 2>/dev/null)" hola
 sleep 0.3; check "receive avisa" "$(grep -c 'Recibido por Taildrop foto (1).jpg' "$T/avisos")" 1
+printf '#!/bin/sh\necho "curl $*" >> "$FAKE/calls"; echo %s\n' "'[{\"Name\":\"foto.jpg\"}]'" > "$T/bin/curl"; chmod +x "$T/bin/curl"
+: > "$T/sock"; rm -f "$T/home/.config/hyprq/settings.json"
+HQ_TS_SOCK="$T/sock" timeout 10 "$V" tailscale receive; check "receive con curl termina" "$?" 0
+check "receive espera con curl" "$(grep -c '^curl .*localapi/v0/files' "$T/calls")" 1
+check "receive con curl entrega" "$(cat "$T/home/Descargas/foto (2).jpg" 2>/dev/null)" hola
 
 [ "$fail" = 0 ] && echo "ok"
 exit "$fail"

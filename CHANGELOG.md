@@ -1,5 +1,11 @@
 # Cambios de hyprQ
 
+## [0.64.1] — 2026-12-06
+
+### Mejoras
+- **Recibir con Taildrop gasta menos memoria**: la espera la hace `curl` contra la API local de Tailscale (~11 MB) en
+  vez de un `tailscale file get --wait` residente (~29 MB); ese solo corre un momento cuando llega algo.
+
 ## [0.64.0] — 2026-12-06
 
 ### Novedades
