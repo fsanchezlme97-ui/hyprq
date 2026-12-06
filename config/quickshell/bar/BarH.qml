@@ -37,7 +37,8 @@ Item {
     readonly property real centerStart: !wave.active || !waveFits ? (secondary ? width : right.x)
         : islands ? Math.min((width - wave.width) / 2, right.x - 26 - wave.width) - 22 - 10
         : waveX
-    readonly property real titleMax: compact ? 240 : Math.max(0, Math.min(300, width * 0.3, centerStart - gapC - titleStart))
+    // (la barra sencilla de otra pantalla solo lleva esto: más sitio)
+    readonly property real titleMax: compact ? (secondary ? 640 : 240) : Math.max(0, Math.min(title.always ? 460 : 300, width * 0.3, centerStart - gapC - titleStart))
 
     BarPill { id: pillL; bar: root.barWindow; visible: root.islands; x: 0; height: parent.height; width: left.x + left.implicitWidth + (title.visible ? 10 : 3) }
     BarPill { id: pillC; bar: root.barWindow; visible: root.islands && wave.active && root.waveFits; x: wave.x - 10; height: parent.height; width: wave.width + 20 }
@@ -57,12 +58,12 @@ Item {
         AppsBtn { id: apps; visible: !root.secondary }   // Aplicaciones (Spotlight): logo de la distribución
         Workspaces { id: ws; visible: Settings.barHas("espacios") || root.secondary; screen: root.barWindow.screen }
         Divider { visible: ws.visible && title.visible }
-        // Ventanas del espacio activo de esta pantalla (módulo «titulo»): solo el icono de cada programa (el consumo,
-        // al pasar el cursor); caben tantos como deje titleMax (unos 30 px cada uno) y el resto va en «+N»
+        // Ventanas del espacio activo de esta pantalla (módulo «titulo»): el icono de cada programa con su consumo
+        // (barWinUsage; apagado, al pasar el cursor); caben tantos como deje titleMax y el resto va en «+N»
         WindowUsage {
             id: title
             workspace: Hyprland.monitorFor(root.barWindow.screen)?.activeWorkspace?.id ?? -1
-            max: Math.max(1, Math.floor(root.titleMax / 30))
+            max: Math.max(1, Math.floor(root.titleMax / chipW))
             visible: (Settings.barHas("titulo") || root.secondary) && groups.length > 0 && root.titleMax >= 48
             Layout.leftMargin: 2
         }

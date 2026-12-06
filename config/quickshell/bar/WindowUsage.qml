@@ -1,12 +1,12 @@
 // Los programas abiertos y lo que gastan: en un espacio (workspace: su id; módulo «Ventanas del espacio» de la barra, a la
 // izquierda, también en la barra sencilla de las otras pantallas) o en cualquier espacio (workspace: 0). Una
-// entrada por programa (por su clase: dos kitty abiertos por separado son dos procesos, pero un solo programa). En la
-// barra se ve solo el icono; al pasar el cursor el chip se abre y dice cuánto gasta ese programa: CPU (% de todo el equipo, sumando cada
+// entrada por programa (por su clase: dos kitty abiertos por separado son dos procesos, pero un solo programa). Junto al
+// icono, cuánto gasta ese programa (barWinUsage; apagado, solo al pasar el cursor): CPU (% de todo el equipo, sumando cada
 // proceso con todos sus hijos: SysStats.tree, pestañas de Chrome, apps Electron, lo que corre en una terminal) y
 // memoria propia (sin bibliotecas ni compartida). Orden fijo (los abiertos antes, primero); si hay más de `max`, los
 // que más gastan y «+N».
-// Clic: ir a su ventana (con varias, una tras otra) · clic central: cerrarla. En vertical (barra sencilla a un lado),
-// en columna y sin abrirse: el consumo va en el globo.
+// Clic: ir a su ventana (con varias, una tras otra) · clic central: cerrarla. En vertical, en columna y sin abrirse: el
+// consumo va en el globo.
 import QtQuick
 import ".."
 import "../components"
@@ -17,6 +17,9 @@ Grid {
     property int max: 8
     property int workspace: 0             // 0: todos los espacios
     property bool vertical: false
+    // Consumo siempre a la vista (Ajustes › Barra) y lo que ocupa más o menos cada chip (BarH calcula cuántos caben)
+    readonly property bool always: Settings.get("barWinUsage", true) !== false
+    readonly property int chipW: always && !vertical ? 92 : 30
     rows: vertical ? -1 : 1
     columns: vertical ? 1 : -1
     verticalItemAlignment: Grid.AlignVCenter
@@ -94,10 +97,10 @@ Grid {
                     name: chip.pip ? "pip" : "window"
                     size: 16; color: Theme.t
                 }
-                // al pasar el cursor el chip se abre y enseña el consumo real (cerrado: solo el icono)
+                // el consumo real, siempre o al pasar el cursor (el chip se abre)
                 Item {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: ma.containsMouse && !root.vertical ? info.implicitWidth : 0
+                    width: (root.always || ma.containsMouse) && !root.vertical ? info.implicitWidth : 0
                     height: info.implicitHeight
                     visible: width > 0
                     clip: true

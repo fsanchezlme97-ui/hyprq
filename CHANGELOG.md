@@ -1,5 +1,20 @@
 # Cambios de hyprQ
 
+## [0.63.0] — 2026-12-06
+
+### Novedades
+- **El consumo de cada programa siempre a la vista**: los iconos de las ventanas abiertas en la barra llevan al lado
+  su CPU y su memoria sin tener que pasar el cursor. Se puede volver a lo de antes en Ajustes › Barra › «Consumo de
+  los programas a la vista» (`barWinUsage`).
+- **La barra de las otras pantallas va abajo en el centro**, en una isla, esté donde esté la pantalla (antes, si
+  quedaba a la izquierda o encima de la principal, iba en vertical a la izquierda).
+
+### Arreglos
+- **El fondo en movimiento sale antes al iniciar sesión**: si un vídeo propio era de una pantalla desconectada, se
+  esperaba 8 s a que pintara antes de arrancar el de las demás.
+- **El logo de la distribución sale al instante** en el botón de Aplicaciones: se guarda el de la última vez y se
+  comprueba en segundo plano (buscarlo en los temas de iconos con el disco aún frío tardaba).
+
 ## [0.62.2] — 2026-12-06
 
 ### Arreglos

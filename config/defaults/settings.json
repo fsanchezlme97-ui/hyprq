@@ -235,6 +235,7 @@
     "gpu"
   ],
   "barTray": true,
+  "barWinUsage": true,
   "barTrayFold": false,
   "barTrayHidden": [],
   "hotCorners": {

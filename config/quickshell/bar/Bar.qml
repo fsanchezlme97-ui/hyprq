@@ -8,8 +8,8 @@
 //                        sin distracciones si «Ocultar la barra» está activo; antes barAutoHide) · "retraer"
 //                        (se esconde mientras haya una ventana no flotante en el espacio activo de su pantalla y no
 //                        reserva sitio; vuelve con el cursor en el borde)
-//   (otras pantallas)    sencilla: espacios y consumo por programa, siempre en «retraer» (Shell.barModeFor); su
-//                        borde depende de dónde esté la pantalla (Shell.barPosFor); en vertical, isla centrada
+//   (otras pantallas)    sencilla: espacios y consumo por programa, siempre en «retraer» (Shell.barModeFor);
+//                        abajo (Shell.barPosFor), en una isla centrada
 //   (Transparencia)      la barra es de vidrio esmerilado como la de macOS (Theme.glass = Theme.frost, el mismo de los
 //                        paneles y el dock); el contenido con los colores del tema (acento, onda, paleta)
 //   visualBell           parpadea al llegar un aviso (alerta visual en vez de sonido)
@@ -30,8 +30,8 @@ PanelWindow {
     readonly property string pos: Shell.barPosFor(screen)
     readonly property bool floating: Settings.barFloating
     readonly property bool vertical: pos === "izquierda" || pos === "derecha"
-    // Barra sencilla en vertical: isla centrada en el borde (solo lleva espacios y programas)
-    readonly property bool sideIsland: vertical && Shell.barModeFor(screen) === "sencilla"
+    // Barra sencilla: isla centrada en el borde (solo lleva espacios y programas)
+    readonly property bool sideIsland: Shell.barModeFor(screen) === "sencilla"
     readonly property bool island: Settings.barIsland || sideIsland
     readonly property bool archi: Settings.barArchipelago && !sideIsland
     readonly property int off: Settings.barOffset

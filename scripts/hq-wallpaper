@@ -308,7 +308,9 @@ start_player() {   # start_player <MK> <vídeo> [pantalla]
   [ -n "$mk" ] || printf '%s\t%s\n' "$2" "$play" > "$STATE/wallpaper-play"   # original<TAB>lo que se reproduce
   setsid "$0" _motion "$2" "$FPS" "$sock" "$play" "${3:-}" >/dev/null 2>&1 8>&- &
   w=$!; echo "$w" > "$MSTATE/motion$mk.watch"
-  [ -n "$mk" ] || [ -n "$(targets)" ] && wait_paint "$mk" "$old_p" "$sock"
+  # Una pantalla desconectada no va a pintar: esperarla (8 s) retrasaba el vídeo de las demás al iniciar sesión
+  if [ -n "$mk" ]; then [[ " $(outs) " != *" ${3:-} "* ]] || wait_paint "$mk" "$old_p" "$sock"
+  elif [ -n "$(targets)" ]; then wait_paint "$mk" "$old_p" "$sock"; fi
   # shellcheck disable=SC2046  # los pids van separados a propósito
   MK="$mk" OLD_WATCH="$old_w" OLD_PID="$old_p" stop_motion "$w" $(cat "$MSTATE/motion$mk.pid" 2>/dev/null || true)
 }
