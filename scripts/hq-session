@@ -66,4 +66,7 @@ if [ "$NESTED" = 1 ]; then
   unset HYPRLAND_INSTANCE_SIGNATURE
   exec start-hyprland -- --config "$ROOT/config/hypr/hyprland.lua"
 fi
+# Underscan de televisores (monitors.<salida>.underscan): solo se puede mientras nadie controla la tarjeta;
+# reintenta por si el greeter aún la está soltando
+for _ in 1 2 3; do "$ROOT/scripts/hq-underscan" 2>/dev/null && break; sleep 0.5; done
 exec start-hyprland -- --config "$ROOT/config/hypr/hyprland.lua"

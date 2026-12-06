@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.58.0] — 2026-12-06
+
+### Novedades
+- **Televisores que cortan los bordes**: `monitors.<salida>.underscan = [ancho, alto]` encoge la imagen para que se vea
+  entera (la barra ya no queda fuera). Lo aplica `hq-underscan` al iniciar la sesión, antes de Hyprland; solo tarjetas
+  AMD. Necesita `modetest` (paquete `drm-tools` del instalador).
+
 ## [0.57.3] — 2026-12-05
 
 ### Arreglos

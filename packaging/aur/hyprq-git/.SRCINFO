@@ -50,6 +50,7 @@ pkgbase = hyprq-git
 	optdepends = flatpak: apps de Flathub (Aplicaciones, Subtítulos en vivo)
 	optdepends = desktop-file-utils: registrar apps y web apps (update-desktop-database)
 	optdepends = hyprsunset: luz nocturna
+	optdepends = libdrm: modetest: underscan de televisores que cortan los bordes (hq-underscan)
 	optdepends = networkmanager: red y Wi-Fi (nmcli)
 	optdepends = nm-connection-editor: editor avanzado de conexiones y VPN (nm-connection-editor)
 	optdepends = pipewire: sonido (PipeWire) y pactl

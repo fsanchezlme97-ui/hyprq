@@ -12,6 +12,7 @@ Cada función de hyprQ tiene un script o comando que funciona solo. Quickshell e
 
 - **hq-apply** — aplica los ajustes de `settings.json` y genera el tema, `settings.lua` y colores de hyprlock.
 - **hq-theme** — cambia el tema desde terminal.
+- **hq-underscan** — encoge la imagen de un televisor que corta los bordes (`monitors.<salida>.underscan`); solo tarjetas AMD y antes de arrancar Hyprland.
 - **hq-wallpaper** — cambia el fondo y regenera los colores con matugen.
 - **hq-wallhaven** — busca y descarga fondos de Wallhaven.
 - **hq-unsplash** — busca y descarga fondos de Unsplash con crédito.

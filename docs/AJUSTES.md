@@ -57,7 +57,7 @@ Red, Sonido, Energía, Sistema y recuperación, Accesibilidad y Acerca del siste
 | 20-input.py | `kbLayouts`, `kbSwitch`, `kbRepeat*`, `numlock`, `capsEscape`, `focusOnHover`, touchpad, gestos 3/4 dedos |
 | 30-layout.py | `windowMode` + `layout` → `general:layout` (dwindle / master, o scrolling en desplazamiento), `scrollColumnWidth`, `scrollFocusFit`, `scrollOneFull`, `snapEdges` |
 | 35-windows.py | `hiddenFromCapture` (apps que no se ven al compartir pantalla: regla `hq-private`; Ajustes › Privacidad y menú de ventana), `windowMode` (regla `hq-float-all` del modo clásico, `flotante`; `hq-dialog`, etiqueta de los diálogos modales; `no-maximize`, salvo en el modo clásico: las ventanas en mosaico no se maximizan por su cuenta), `floatApps` + `floatAppsSize` (reglas `hq-float-apps` / `hq-float-apps-compact`) |
-| 40-monitors.py | `monitors` {salida: {mode, position, scale, vrr (0 apagada · 1 siempre · 2 pantalla completa · 3 juegos y vídeo), hdr, disabled, mirror}} |
+| 40-monitors.py | `monitors` {salida: {mode, position, scale, vrr (0 apagada · 1 siempre · 2 pantalla completa · 3 juegos y vídeo), hdr, disabled, mirror, underscan}} · `underscan` = [ancho, alto] en píxeles (0-128) para televisores que cortan los bordes: lo aplica `hq-underscan` desde `hq-session`, antes de arrancar Hyprland (solo AMD) |
 | 50-rules.py | ventanas Ajustes/Herramientas flotantes; sin efectos a pantalla completa (`gameNoFx`) |
 | 60-binds.py | `keybinds` {descripción: {from, to}} (acciones en `keybind-actions.json`), `overAmplify`, lupa (`magnifier`: sustituye la lupa básica de binds.lua) |
 | 15-apps.py | `fileManager` (solo si está instalado; si no, env.lua usa el primero instalado: Dolphin…), `terminal` |

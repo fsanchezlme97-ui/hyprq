@@ -21,7 +21,6 @@
   "partitionmgr",
   "plasma-systemmonitor",
   "thunderbird",
-  "valent",
   "vscode"
  ],
  "deps": [
@@ -41,6 +40,7 @@
   "discover",
   "disks-kde",
   "dolphin",
+  "drm-tools",
   "elisa",
   "fd",
   "firewall",
@@ -109,7 +109,6 @@
   "typing",
   "udisks",
   "util-linux",
-  "valent",
   "vosk",
   "vulkan-tools",
   "whisper",
@@ -140,11 +139,11 @@
   "storage",
   "video"
  ],
- "hyprq": "v0.57.2",
+ "hyprq": "v0.57.3",
  "ollama": [
   "gemma4:e4b"
  ],
- "saved": "2026-12-05 13:37",
+ "saved": "2026-12-06 13:12",
  "services": [
   "ufw",
   "cups.socket",
@@ -215,7 +214,7 @@
   ],
   "barStatsStyle": "texto",
   "barTransparentEmpty": false,
-  "barTrayFold": false,
+  "barTrayFold": true,
   "barTrayHidden": [],
   "barTrayMax": 3,
   "barWeatherText": false,
@@ -349,7 +348,7 @@
   "themeMode": "oscuro",
   "themeQt": true,
   "timerMin": 10,
-  "transparencia": true,
+  "transparencia": false,
   "wallpaperFps": 30,
   "wallpaperHora": false,
   "wallpaperMotion": true,

@@ -113,6 +113,7 @@ files	optional	nautilus	nautilus	nautilus	nautilus	nautilus	gestor de archivos (
 nautilus-ext	optional	nautilus-python	nautilus-python	python313-nautilus	python3-nautilus	nautilus-python	menú «hyprQ» en Nautilus (convertir, OCR, firmar…)	aplicaciones	
 # — Ajustes › Pantallas
 hyprsunset	recommended	hyprsunset	hyprsunset	hyprsunset	hyprsunset	-	luz nocturna	pantallas	hyprsunset
+drm-tools	recommended	libdrm	drm-utils	libdrm-tools	libdrm-tests	-	modetest: underscan de televisores que cortan los bordes (hq-underscan)	pantallas	modetest
 # — Ajustes › Ratón y panel táctil
 tablet	optional	aur:opentabletdriver	-	-	-	-	tabletas gráficas (OpenTabletDriver; en otras distros: Flathub o la web del proyecto)	raton	otd,otd-daemon
 # — Ajustes › Red

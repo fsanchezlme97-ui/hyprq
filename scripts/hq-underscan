@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""hq-underscan — encoge la imagen de una pantalla para que un televisor con «overscan» no corte los bordes.
+
+Uso:
+  hq-underscan            aplica el «underscan» de settings.json (monitors.<salida>.underscan = [ancho, alto])
+  hq-underscan --status   muestra el valor que tiene ahora cada salida con underscan en los ajustes
+  hq-underscan -h|--help  esta ayuda
+
+Los bordes son píxeles en total (0-128): [96, 54] deja 48 a cada lado y 27 arriba y abajo.
+Con «underscan»: false (o [0, 0]) se apaga. Solo tarjetas AMD/ATI (amdgpu, radeon), con modetest (libdrm).
+El kernel solo deja cambiarlo a quien controla la tarjeta: hq-session lo aplica antes de arrancar Hyprland.
+Con la sesión abierta, cambia a otra consola (Ctrl+Alt+F3) mientras se ejecuta y vuelve (Ctrl+Alt+F1).
+"""
+import glob, json, os, pathlib, re, shutil, subprocess, sys
+
+HOME = pathlib.Path.home()
+ROOT = pathlib.Path(os.environ.get("HQ_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
+
+
+def load(p):
+    try:
+        return json.loads(pathlib.Path(p).read_text())
+    except Exception:
+        return {}
+
+
+def wanted():
+    """{salida: (ancho, alto)}; (0, 0) = apagar."""
+    s = dict(load(ROOT / "config/defaults/settings.json"))
+    s.update(load(HOME / ".config/hyprq/settings.json"))
+    out = {}
+    for name, m in (s.get("monitors") or {}).items():
+        if not (isinstance(m, dict) and "underscan" in m and re.fullmatch(r"[\w.-]+", name)):
+            continue
+        u = m["underscan"]
+        try:
+            h, v = (int(u[0]), int(u[1])) if isinstance(u, list) and len(u) == 2 else (0, 0)
+        except (TypeError, ValueError):
+            h, v = 0, 0
+        out[name] = (min(128, max(0, h)), min(128, max(0, v)))
+    return out
+
+
+def connector(name):
+    """(dispositivo, driver, id del conector) o None."""
+    for path in glob.glob(f"/sys/class/drm/card*-{name}"):
+        card = os.path.basename(path).split("-", 1)[0]
+        drv = os.path.basename(os.path.realpath(f"/sys/class/drm/{card}/device/driver"))
+        r = subprocess.run(["modetest", "-M", drv, "-D", f"/dev/dri/{card}", "-c"], capture_output=True, text=True)
+        for line in r.stdout.splitlines():
+            f = line.split()
+            if len(f) > 3 and f[0].isdigit() and f[3] == name:
+                return f"/dev/dri/{card}", drv, f[0]
+    return None
+
+
+def props(dev, drv, cid):
+    """Valores actuales de underscan, hborder y vborder del conector."""
+    r = subprocess.run(["modetest", "-M", drv, "-D", dev, "-c"], capture_output=True, text=True)
+    vals, block, cur = {}, False, None
+    for line in r.stdout.splitlines():
+        if re.match(r"^\d+\t", line):
+            block = line.split()[0] == cid
+        elif block:
+            m = re.match(r"^\s+\d+ (underscan(?: [hv]border)?):", line)
+            if m:
+                cur = m.group(1)
+            elif cur and "value:" in line:
+                vals[cur] = line.split(":")[1].strip()
+                cur = None
+    return vals
+
+
+def main():
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(__doc__.strip())
+        return 0
+    status = "--status" in sys.argv[1:]
+    want = wanted()
+    if not want:
+        return 0
+    if not shutil.which("modetest"):
+        print("falta modetest (paquete libdrm): hq-deps install drm-tools", file=sys.stderr)
+        return 1
+    rc = 0
+    for name, (h, v) in want.items():
+        c = connector(name)
+        if not c:
+            print(f"{name}: no conectada")
+            continue
+        dev, drv, cid = c
+        if drv not in ("amdgpu", "radeon"):
+            print(f"{name}: el driver {drv} no admite underscan")
+            continue
+        if status:
+            print(f"{name}: {props(dev, drv, cid)}")
+            continue
+        sets = [f"{cid}:underscan hborder:{h}", f"{cid}:underscan vborder:{v}", f"{cid}:underscan:{1 if h or v else 0}"]
+        r = subprocess.run(["modetest", "-M", drv, "-D", dev] + [x for p in sets for x in ("-w", p)],
+                           capture_output=True, text=True)
+        if "Permission denied" in r.stderr + r.stdout:
+            print(f"{name}: la tarjeta está en uso (aplícalo antes de arrancar Hyprland o desde otra consola)", file=sys.stderr)
+            rc = 1
+        else:
+            print(f"{name}: underscan {h}x{v}" if h or v else f"{name}: underscan apagado")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

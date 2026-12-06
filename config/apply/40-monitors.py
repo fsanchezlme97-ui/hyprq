@@ -1,5 +1,6 @@
 # Pantallas: Settings "monitors" = { "DP-1": { mode, position, scale, transform, vrr (0…3), hdr, mirror, disabled } } y
 # uiScale.
+# (underscan no va a Hyprland: lo aplica scripts/hq-underscan desde hq-session)
 # primaryMonitor: la pantalla principal (el espacio 1 se abre en ella).
 # wsPerMonitor (por defecto true): cada pantalla con sus espacios (1-10, 11-20…; orden y reglas en hq/workspaces.lua).
 import json, re
