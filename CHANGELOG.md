@@ -1,5 +1,13 @@
 # Cambios de hyprQ
 
+## [0.59.0] — 2026-12-06
+
+### Rendimiento
+- **Con varias tarjetas gráficas, Hyprland dibuja en la que tiene las pantallas** (`renderGpu` = `"auto"`). Antes
+  podía quedarse con la integrada del arranque aunque no tuviera ninguna pantalla, y copiaba cada fotograma a la
+  otra tarjeta. Se aplica al entrar en la sesión; no cambia nada en portátiles (ahí sigue mandando `gpuMode`).
+  `"off"` lo deja como antes; también admite una dirección PCI.
+
 ## [0.58.1] — 2026-12-06
 
 ### Arreglos

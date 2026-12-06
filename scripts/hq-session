@@ -66,6 +66,32 @@ if [ "$NESTED" = 1 ]; then
   unset HYPRLAND_INSTANCE_SIGNATURE
   exec start-hyprland -- --config "$ROOT/config/hypr/hyprland.lua"
 fi
+# Tarjeta que dibuja (renderGpu): con varias, Hyprland elige la del arranque (a menudo la integrada) aunque las
+# pantallas estén en otra, y copia cada fotograma de una a otra. «auto» pone primero la que tiene más pantallas
+# conectadas (si es la única con más; no en portátiles: ahí manda gpuMode); «off» lo deja a Hyprland; o una
+# dirección PCI («0000:03:00.0»). AQ_DRM_DEVICES lleva rutas /dev/dri/cardN: las de by-path tienen «:», su separador.
+render_gpu() {
+  local want c n best="" max=0 tie=0 cards=() rest=()
+  want="$(jq -r '.renderGpu // "auto"' "$USERCFG/settings.json" 2>/dev/null || echo auto)"
+  [ "$want" != off ] && [ -z "${AQ_DRM_DEVICES:-}" ] || return 0
+  for c in /sys/class/drm/card*; do [[ "$c" =~ /card[0-9]+$ ]] && cards+=("${c##*/}"); done
+  [ "${#cards[@]}" -gt 1 ] || return 0
+  if [ "$want" = auto ]; then
+    compgen -G "/sys/class/power_supply/BAT*" >/dev/null && return 0
+    for c in "${cards[@]}"; do
+      n="$(cat /sys/class/drm/"$c"-*/status 2>/dev/null | grep -c '^connected' || true)"
+      if [ "$n" -gt "$max" ]; then max=$n; best=$c; tie=0; elif [ "$n" = "$max" ]; then tie=1; fi
+    done
+    [ "$tie" = 0 ] || best=""
+  else
+    for c in "${cards[@]}"; do [ "$(basename "$(readlink -f /sys/class/drm/"$c"/device)")" = "$want" ] && best=$c; done
+  fi
+  [ -n "$best" ] || return 0
+  for c in "${cards[@]}"; do [ "$c" = "$best" ] || rest+=("/dev/dri/$c"); done
+  AQ_DRM_DEVICES="/dev/dri/$best$(printf ':%s' "${rest[@]}")"; export AQ_DRM_DEVICES
+  echo "renderGpu: AQ_DRM_DEVICES=$AQ_DRM_DEVICES"
+}
+render_gpu
 # Underscan de televisores (monitors.<salida>.underscan): solo se puede mientras nadie controla la tarjeta;
 # reintenta por si el greeter aún la está soltando
 for _ in 1 2 3; do "$ROOT/scripts/hq-underscan" 2>/dev/null && break; sleep 0.5; done

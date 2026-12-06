@@ -292,6 +292,7 @@
   "keybinds": {},
   "idleSuspend": 0,
   "gpuMode": "auto",
+  "renderGpu": "auto",
   "powerProfileAC": "",
   "powerProfileBattery": "",
   "lowBatterySaver": true,
