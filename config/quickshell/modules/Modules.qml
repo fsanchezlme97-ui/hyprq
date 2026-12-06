@@ -49,6 +49,7 @@ import "apps"
 import "omarchy"
 import "devices"
 import "downloads"
+import "taildrop"
 
 Scope {
     // Alarmas: tienen que sonar aunque nunca se abra su ventana (el singleton se crea al nombrarlo)
@@ -95,6 +96,7 @@ Scope {
     LazyView { views: ["musica"]; MediaControls {} }
     LazyView { views: ["w-dispositivos"]; DevicesPopup {} }   // unidades extraíbles (icono USB de la barra; hq-devices)
     LazyView { views: ["w-descargas"]; DownloadsPopup {} }    // cola de descargas (indicador de la barra, Spotlight «descargar …»; hq-download)
+    LazyView { views: ["taildrop"]; TaildropPopup {} }        // a qué equipo de Tailscale enviar (hq-vpn tailscale pick)
 
     // Asistente de bienvenida en el primer arranque
     Timer {

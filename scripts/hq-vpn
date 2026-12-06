@@ -20,7 +20,13 @@
 #   hq-vpn pkgs <tipo>                  paquetes que instalaría en esta distro
 #   hq-vpn mesh                         {key:"tailscale"|"zerotier",installed,service,state,detail,…}
 #   hq-vpn tailscale up|down|login|admin · tailscale exit <ip|nombre|none>   (nodo de salida)
-#   hq-vpn zerotier join|leave <red> · zerotier list
+#   hq-vpn tailscale json               solo Tailscale, como en «mesh» (lo lee el shell: services/Tailscale.qml)
+#   hq-vpn tailscale targets            equipos a los que se puede enviar con Taildrop: [{name,ip,online}]
+#   hq-vpn tailscale send <equipo> <archivo…>   envía archivos (no carpetas) con Taildrop y avisa al acabar
+#   hq-vpn tailscale pick [archivo…]    elige el equipo en el shell (vista «taildrop»); sin archivos, antes el selector
+#   hq-vpn tailscale receive [stop]     deja en Descargas lo que te envían con Taildrop, con un aviso (se queda
+#                                       esperando; lo arranca la sesión si taildropReceive; «stop» lo para)
+#   hq-vpn zerotier join|leave <red> · zerotier list · zerotier json (como en «mesh»)
 #
 # --dry-run (o HQ_VPN_DRY_RUN=1) imprime lo que haría sin tocar NetworkManager. Pruebas: HQ_VPN_NMCLI=<nmcli falso>,
 # HQ_VPN_FAKE_HAVE="nm-oc,gpclient,agent,…" (programas que se dan por instalados), HQ_VPN_FAKE_CERT=ok|untrusted|down,
@@ -880,8 +886,8 @@ create() {
 }
 
 # ---------- VPN en malla ----------
-mesh() {
-  # Tailscale
+mesh() { mesh_ts; mesh_zt; }
+mesh_ts() {
   local inst=false svc=inactive state="" detail="" ip="" name="" exits="[]"
   if command -v tailscale >/dev/null; then
     inst=true
@@ -898,8 +904,9 @@ mesh() {
   fi
   jq -cn --argjson i $inst --arg s "$svc" --arg st "$state" --arg ip "$ip" --arg net "$name" --arg peers "$detail" --arg ex "${exits:-[]}" \
     '{key:"tailscale",installed:$i,service:$s,state:$st,ip:$ip,network:$net,peers:$peers,exitNodes:($ex|fromjson? // []),exitNode:((($ex|fromjson? // [])|map(select(.active))|.[0].name) // "")}'
-  # ZeroTier
-  inst=false; svc=inactive; state=""; detail=""
+}
+mesh_zt() {
+  local inst=false svc=inactive state="" detail=""
   if command -v zerotier-cli >/dev/null; then
     inst=true
     systemctl is-active -q zerotier-one 2>/dev/null && svc=active
@@ -911,6 +918,85 @@ mesh() {
   fi
   jq -cn --argjson i $inst --arg s "$svc" --arg st "$state" --arg nets "${detail:-[]}" \
     '{key:"zerotier",installed:$i,service:$s,state:$st,networks:($nets|fromjson? // [])}'
+}
+
+# ---------- Taildrop: enviar y recibir archivos por Tailscale ----------
+# «tailscale file cp --targets»: «ip<TAB>nombre[<TAB>offline; last seen …]» por línea
+ts_targets() {
+  tailscale file cp --targets 2>/dev/null \
+    | jq -Rsc '[split("\n")[] | select(length > 0) | split("\t") | {ip: .[0], name: (.[1] // .[0]), online: ((.[2] // "") | startswith("offline") | not)}]'
+}
+ts_notify() { [ "$DRY" = 1 ] && { echo "# aviso: $*"; return 0; }; command -v notify-send >/dev/null && notify-send -a Taildrop "$@"; }
+ts_send() {   # ts_send <equipo> <archivo…>
+  local to="${1:?equipo}" f out what a=(); shift
+  [ $# -gt 0 ] || { echo "Faltan los archivos" >&2; return 1; }
+  for f in "$@"; do
+    # Taildrop solo manda archivos: una carpeta daría un error poco claro a medio envío
+    [ -f "$f" ] || { ts_notify -i dialog-warning "No se envió nada" "«$(basename -- "$f")» no es un archivo: Taildrop no manda carpetas"; return 1; }
+    a+=("$(readlink -f -- "$f")")
+  done
+  what="$([ $# -eq 1 ] && basename -- "$1" || echo "$# archivos")"
+  if out="$(X tailscale file cp "${a[@]}" "$to:" 2>&1)"; then
+    [ "$DRY" = 1 ] && echo "$out"
+    ts_notify -i document-send "Enviado por Taildrop" "$what → $to"
+  else
+    ts_notify -u critical -i dialog-error "Taildrop: no se pudo enviar $what" "${out:-tailscale no dijo por qué}"; return 1
+  fi
+}
+# Elegir el equipo en el shell (modules/taildrop); sin archivos, primero el selector del sistema (hq-pickfile)
+ts_pick() {
+  local f a=()
+  if [ $# -eq 0 ]; then mapfile -t a < <("$ROOT/scripts/hq-pickfile" --title "Enviar con Taildrop" --multiple) || return 0
+  else for f in "$@"; do a+=("$(readlink -f -- "$f")"); done; fi
+  [ ${#a[@]} -gt 0 ] || return 0
+  # La lista va en JSON con %-codificación: «qs ipc call» parte los argumentos por las comas (aun entre comillas)
+  local out; out="$(X qs -p "$ROOT/config/quickshell" ipc call shell openWith taildrop "$(jq -rn '$ARGS.positional | tojson | @uri' --args "${a[@]}")" 2>&1)" \
+    && { [ "$DRY" = 1 ] && echo "$out"; return 0; }
+  echo "No se pudo abrir el selector del shell. Envía con: hq-vpn tailscale send <equipo> <archivo…> (equipos: hq-vpn tailscale targets)" >&2
+  return 1
+}
+# «nombre (1).ext» si ya existe (como hq-fileact)
+ts_unique() {
+  local d="${1%/*}" n="${1##*/}" s e="" i=1
+  [ -e "$1" ] || { printf '%s' "$1"; return; }
+  case "$n" in ?*.*) s="${n%.*}"; e=".${n##*.}";; *) s="$n";; esac
+  while [ -e "$d/$s ($i)$e" ]; do i=$((i + 1)); done
+  printf '%s' "$d/$s ($i)$e"
+}
+# Recibir: tailscale deja los archivos en una carpeta de paso (en disco, no en /run: pueden ser grandes) y de ahí van
+# a Descargas sin pisar nada, con un aviso. «file get --wait» espera sin gastar CPU. Con Tailscale parado o sin
+# conectar falla al momento: se reintenta cada vez más espaciado (15 s → 5 min). Uno por usuario (flock).
+TD_PID="${XDG_RUNTIME_DIR:-$HOME/.cache/hyprq}/hq-taildrop.pid"
+ts_receive() {
+  [ "${1:-}" = stop ] && { local p; p="$(cat "$TD_PID" 2>/dev/null)"; [ -n "$p" ] && { pkill -P "$p" 2>/dev/null; kill "$p" 2>/dev/null; }; rm -f "$TD_PID"; return 0; }
+  command -v tailscale >/dev/null || return 0
+  local dest stage wait=15 warned=0 out f t
+  dest="$(xdg-user-dir DOWNLOAD 2>/dev/null)"; { [ -z "$dest" ] || [ "$dest" = "$HOME" ]; } && dest="$HOME/Downloads"
+  stage="$HOME/.cache/hyprq/taildrop"
+  mkdir -p "$dest" "$stage"
+  exec 9>"$TD_PID.lock"; flock -n 9 || { echo "Ya hay otro hq-vpn tailscale receive" >&2; return 0; }
+  echo $$ > "$TD_PID"
+  trap 'pkill -P $$ 2>/dev/null; rm -f "$TD_PID"; exit 0' TERM INT
+  while :; do
+    # lo que quedó a medias (la sesión se cerró justo al recibir) también se entrega
+    for f in "$stage"/* "$stage"/.[!.]*; do
+      [ -f "$f" ] || continue
+      t="$(ts_unique "$dest/${f##*/}")"
+      mv -n -- "$f" "$t" || continue
+      ( a="$(ts_notify -i folder-download -A open="Abrir la carpeta" "Recibido por Taildrop" "${t##*/}" 2>/dev/null)"
+        [ "$a" = open ] && xdg-open "$dest" ) </dev/null >/dev/null 2>&1 &
+    done
+    [ "$(jq -r '.taildropReceive' "$HOME/.config/hyprq/settings.json" 2>/dev/null)" = false ] && break   # (con «// true», jq tomaría false por vacío)
+    # (en segundo plano + wait: así el trap de TERM salta sin esperar a que llegue un archivo)
+    tailscale file get --wait --conflict=rename "$stage" >"$stage.log" 2>&1 & wait $! && { wait=15; continue; }
+    out="$(cat "$stage.log" 2>/dev/null)"
+    if [ "$warned" = 0 ] && grep -qiE "access denied|permission|operator" <<<"$out"; then
+      ts_notify -i dialog-warning "Taildrop no puede recibir archivos" "Dale permiso a tu usuario una vez: sudo tailscale set --operator=$USER"
+      warned=1
+    fi
+    sleep "$wait"; wait=$(( wait * 2 > 300 ? 300 : wait * 2 ))
+  done
+  rm -f "$TD_PID"
 }
 
 install() {
@@ -932,7 +1018,7 @@ install() {
 }
 
 case "${1:-}" in
-  -h|--help) sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h|--help) sed -n '2,38p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   list) list;;
   up) up "${2:-}";;
   down) down "${2:-}";;
@@ -963,12 +1049,18 @@ case "${1:-}" in
           || { echo "Si pide permisos: sudo tailscale set --operator=$USER"; exit 1; };;
       login) tailscale login;;
       admin) xdg-open https://login.tailscale.com/admin/machines;;
+      json) mesh_ts;;
+      targets) ts_targets;;
+      send) shift 2; ts_send "$@";;
+      pick) shift 2; ts_pick "$@";;
+      receive) ts_receive "${3:-}";;
       *) tailscale status;;
     esac;;
   zerotier)
     case "${2:-}" in
       join|leave) zerotier-cli "$2" "${3:?id de red}" 2>/dev/null || sudo zerotier-cli "$2" "$3";;
+      json) mesh_zt;;
       list|*) zerotier-cli listnetworks 2>/dev/null || sudo zerotier-cli listnetworks;;
     esac;;
-  *) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 1;;
+  *) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 1;;
 esac

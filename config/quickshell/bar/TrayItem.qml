@@ -4,6 +4,8 @@
 // El icono se busca así: tema de iconos (Papirus) por su nombre → el IconThemePath de la app (Quickshell no
 // encuentra ahí los .png/.svg) → variantes del nombre sin «-tray», «-symbolic»… y el id de la app → genérico.
 // Los iconos en pixmap (sin nombre) los da Quickshell tal cual.
+// Tailscale (tailscale systray): el icono propio de hyprQ, atenuado si no está conectado, y su globo con el estado,
+// la IP y el nodo de salida (services/Tailscale.qml; su título lleva la cuenta, así que no se enseña).
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -11,6 +13,7 @@ import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import ".."
 import "../components"
+import "../services"
 
 Item {
     id: root
@@ -36,6 +39,11 @@ Item {
     }
     readonly property string mappedName: mapName(parts?.name ?? "", item?.id ?? "", item?.title ?? "")
     readonly property bool hasInlineIcon: !!Icons.paths[mappedName]
+    readonly property bool isTs: mappedName === "tailscale"
+    // Tailscale cambia el título del icono al conectar o desconectar: se relee el estado de verdad (no se adivina por el texto)
+    Connections { target: root.isTs ? root.item : null; function onTitleChanged() { Tailscale.refresh(); } }
+    UseCounter { target: Tailscale; active: root.isTs && ma.containsMouse }
+    readonly property bool dim: root.item?.status === Status.Passive || (root.isTs && Tailscale.installed && !Tailscale.connected)
     // Nombres de estado largos («cachy-update_updates-available-blue»): se acortan por el final, con y sin el último
     // trozo («cachy-update-blue», «cachy-update»…), por si el tema solo trae el de la app
     // Icono del tema para un título de app («EpicGamesLauncher» → epic-games-launcher, epic-games…); "" si no hay
@@ -96,7 +104,7 @@ Item {
         sourceComponent: root.hasInlineIcon ? inlineIconComp : imageIconComp
         Component {
             id: inlineIconComp
-            Icon { name: root.mappedName; size: root.size; color: root.item?.status === Status.Passive ? Qt.alpha(Theme.t, 0.6) : Theme.t }
+            Icon { name: root.mappedName; size: root.size; color: root.dim ? Qt.alpha(Theme.t, 0.45) : Theme.t }
         }
         Component {
             id: imageIconComp
@@ -105,7 +113,7 @@ Item {
                 source: root.found === "-" ? Quickshell.iconPath("application-x-executable") : root.source
                 asynchronous: true
                 mipmap: true
-                opacity: root.item?.status === Status.Passive ? 0.6 : 1
+                opacity: root.dim ? 0.6 : 1
             }
         }
     }
@@ -133,6 +141,13 @@ Item {
     BarTip {
         target: ma
         text: {
+            if (root.isTs) {
+                const T = Tailscale, st = T.state;
+                return "Tailscale · " + (!T.active ? "servicio detenido"
+                    : st === "Running" ? "conectado · " + T.ip + (T.exitNode ? " · sale por " + T.exitNode : "")
+                    : st === "NeedsLogin" || st === "NoState" ? "falta iniciar sesión"
+                    : st === "Starting" ? "conectando…" : "desconectado") + " · clic derecho: menú";
+            }
             const t = root.item?.tooltipTitle || root.item?.title || root.item?.id || "";
             const d = String(root.item?.tooltipDescription ?? "").replace(/<[^>]*>/g, "").trim();
             return d && d !== t ? t + " · " + d.split("\n")[0] : t;

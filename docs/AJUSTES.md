@@ -326,6 +326,13 @@ instalaciones y lo que necesita `sudo` se abren en una terminal (`Pkg.runInTermi
   plugin (`/usr/lib/NetworkManager/VPN/*.name`), botón «Instalar» y un formulario rápido (nombre, servidor,
   usuario) o el editor avanzado. **VPN en malla**: Tailscale y ZeroTier (instalar, activar servicio, conectar,
   unirse a una red).
+- **Tailscale** (`services/Tailscale.qml`, `hq-vpn tailscale …`): el icono de la bandeja se atenúa si no está
+  conectado y su globo dice la IP y el nodo de salida; el centro de control tiene un botón Tailscale (clic conecta o
+  desconecta; el desplegable elige el nodo de salida y envía archivos). **Taildrop**: `taildropReceive` = `true` deja
+  en Descargas lo que te envían, con un aviso (`hq-vpn tailscale receive`, lo arranca la sesión; nunca pisa un
+  archivo: «foto (1).jpg»). Enviar: `hq-vpn tailscale pick [archivo…]` abre el selector de equipo (vista
+  `taildrop`), también desde FilesQ (clic derecho › Enviar con Taildrop); `hq-vpn tailscale send <equipo> <archivo…>`
+  sin ventana. Taildrop solo manda archivos, no carpetas. Si avisa de permisos: `sudo tailscale set --operator=$USER`.
 - **VPN de empresa: FortiGate (FortiClient SSL VPN) y GlobalProtect (Palo Alto)** (`ui/VpnCorpForm.qml`). El formulario
   pide servidor/portal, usuario (opcional), autenticación (`password` · `saml` = SSO en el navegador · `cert`), el aviso
   «Pide código 2FA/OTP» y el **programa** («Automático» elige el mejor instalado; `hq-vpn backends <tipo>`):

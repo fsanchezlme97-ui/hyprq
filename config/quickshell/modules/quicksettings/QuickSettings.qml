@@ -246,6 +246,7 @@ Overlay {
                         radius: Theme.inner(mainCard.rr ?? Theme.panelRadius, 12)
                         color: Theme.fill2
                         UseCounter { target: SysStats; active: win.shown && win.profile; bar: false }
+                        UseCounter { target: Tailscale; active: win.shown && Tailscale.installed; bar: false }   // el mosaico Tailscale al día mientras se ve
                         RowLayout {
                             anchors.fill: parent
                             spacing: 0
@@ -429,6 +430,24 @@ Overlay {
                                         active: win.nightOn
                                         sub: win.nightOn ? "hyprsunset · " + Settings.get("nightTemp", 4000) + " K" : "Desactivada"
                                         onClicked: win.setNight(!win.nightOn)
+                                    }
+                                    // Tailscale (services/Tailscale.qml): clic conecta o desconecta; el desplegable, nodo de
+                                    // salida, enviar archivos con Taildrop y sus ajustes. Solo si está instalado.
+                                    AjusteTile {
+                                        visible: Tailscale.installed
+                                        Layout.fillWidth: true; Layout.columnSpan: 2
+                                        icon: "tailscale"; label: "Tailscale"
+                                        available: Tailscale.active
+                                        active: Tailscale.connected
+                                        sub: !Tailscale.active ? "Servicio detenido"
+                                            : Tailscale.connected ? Tailscale.ip + (Tailscale.exitNode ? " · sale por " + Tailscale.exitNode : " · " + Tailscale.peers + " equipos en línea")
+                                            : Tailscale.state === "NeedsLogin" || Tailscale.state === "NoState" ? "Falta iniciar sesión"
+                                            : Tailscale.state === "Starting" ? "Conectando…" : "Desconectado"
+                                        expandable: Tailscale.active
+                                        expanded: win.expanded === "tailscale"
+                                        onClicked: Tailscale.state === "NeedsLogin" || Tailscale.state === "NoState" || !Tailscale.active
+                                            ? Shell.open("ajustesapp", "red") : Tailscale.connected ? Tailscale.down() : Tailscale.up()
+                                        onExpand: win.expanded = win.expanded === "tailscale" ? "" : "tailscale"
                                     }
                                 }
                         }
@@ -620,6 +639,39 @@ Overlay {
                             Btn { Layout.fillWidth: true; h: 28; padX: 6; icon: "refresh"; text: "Reiniciar"; onClicked: Pomodoro.reset() }
                             Btn { Layout.fillWidth: true; h: 28; padX: 6; icon: "next"; text: "Saltar"; onClicked: Pomodoro.skip() }
                             Btn { Layout.fillWidth: true; h: 28; padX: 6; icon: "sliders"; text: "Más"; onClicked: Shell.open("w-pomodoro", "pomodoro") }
+                        }
+                    }
+                    // Tailscale: nodo de salida (si algún equipo lo ofrece), enviar con Taildrop y sus ajustes
+                    Loader {
+                        Layout.fillWidth: true
+                        active: win.expanded === "tailscale"
+                        visible: active
+                        sourceComponent: ColumnLayout {
+                            spacing: 8
+                            Txt { visible: Tailscale.exitNodes.length > 0; text: "Nodo de salida"; size: 11.5; muted: true }
+                            Flow {
+                                visible: Tailscale.exitNodes.length > 0
+                                Layout.fillWidth: true
+                                spacing: 4
+                                Btn { h: 28; padX: 8; text: "Ninguno"; active: !Tailscale.exitNode; enabled: !Tailscale.busy; onClicked: Tailscale.setExit("none") }
+                                Repeater {
+                                    model: Tailscale.exitNodes
+                                    Btn {
+                                        required property var modelData
+                                        h: 28; padX: 8
+                                        text: modelData.name + (modelData.online ? "" : " · desconectado")
+                                        active: modelData.active
+                                        enabled: modelData.online && !Tailscale.busy
+                                        onClicked: Tailscale.setExit(modelData.ip)
+                                    }
+                                }
+                            }
+                            RowLayout {
+                                spacing: 4
+                                Btn { Layout.fillWidth: true; h: 28; padX: 6; icon: "upload"; text: "Enviar archivos"; enabled: Tailscale.connected
+                                      onClicked: { Shell.close(); Quickshell.execDetached([Tailscale.cmd, "tailscale", "pick"]); } }
+                                Btn { Layout.fillWidth: true; h: 28; padX: 6; icon: "settings"; text: "Ajustes"; onClicked: Shell.open("ajustesapp", "red") }
+                            }
                         }
                     }
                     // Acciones del móvil enlazado (desplegable del mosaico Teléfono)

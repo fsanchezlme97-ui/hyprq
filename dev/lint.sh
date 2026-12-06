@@ -45,6 +45,8 @@ if out="$(python3 dev/test_apply.py 2>&1)"; then ok "pruebas de config/apply"
 else bad "pruebas de config/apply:"; printf '%s\n' "$out" | sed 's|^|  |'; fi
 if out="$(python3 dev/test_ai_accounts.py 2>&1)"; then ok "pruebas de las cuentas del asistente"
 else bad "pruebas de las cuentas del asistente:"; printf '%s\n' "$out" | sed 's|^|  |'; fi
+if out="$(bash dev/test_taildrop.sh 2>&1)"; then ok "pruebas de Taildrop (hq-vpn con un tailscale falso)"
+else bad "pruebas de Taildrop:"; printf '%s\n' "$out" | sed 's|^|  |'; fi
 if out="$(python3 dev/test_voz.py 2>&1)"; then ok "pruebas de la voz (VAD, hq-voice, hq-ai)"
 else bad "pruebas de la voz:"; printf '%s\n' "$out" | sed 's|^|  |'; fi
 if command -v node >/dev/null; then

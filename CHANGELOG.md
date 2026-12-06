@@ -1,5 +1,20 @@
 # Cambios de hyprQ
 
+## [0.64.0] — 2026-12-06
+
+### Novedades
+- **Tailscale en la barra con su estado**: el icono de la bandeja se atenúa si no está conectado y su globo dice si
+  lo está, la IP y el nodo de salida (antes era siempre igual y el globo enseñaba la cuenta).
+- **Botón Tailscale en el centro de control**: clic conecta o desconecta; el desplegable elige el nodo de salida,
+  envía archivos y lleva a sus ajustes. Solo sale si Tailscale está instalado.
+- **Recibir con Taildrop**: lo que te envían desde el móvil u otro equipo llega solo a Descargas con un aviso
+  («Abrir la carpeta»), sin pisar ningún archivo. En Linux, Tailscale lo dejaba en su bandeja de entrada. Se apaga en
+  Ajustes › Red (`taildropReceive`).
+- **Enviar con Taildrop**: una ventana para elegir el equipo (`hq-vpn tailscale pick`), desde el centro de control o
+  desde FilesQ; avisa al acabar o si falla.
+- `hq-vpn tailscale json | targets | send | pick | receive` y `hq-vpn zerotier json`; pruebas con un `tailscale`
+  falso (`dev/test_taildrop.sh`, en `dev/lint.sh`).
+
 ## [0.63.3] — 2026-12-06
 
 ### Cambios

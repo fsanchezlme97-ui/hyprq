@@ -54,7 +54,7 @@ Cada función de hyprQ tiene un script o comando que funciona solo. Quickshell e
 - **hq-remove-gtk** — quita apps GTK/GNOME instaladas por defecto.
 - **hq-migrate** — limpia lo que dejaron funciones y ajustes retirados.
 - **hq-vm** — máquinas virtuales y contenedores.
-- **hq-vpn** — VPN de NetworkManager, FortiGate y GlobalProtect.
+- **hq-vpn** — VPN de NetworkManager, FortiGate y GlobalProtect; Tailscale (estado, nodo de salida) y Taildrop (enviar y recibir archivos).
 - **hq-remote** — escritorio remoto (RDP, VNC, SSH, SPICE).
 
 ## Utilidades de barra y widgets

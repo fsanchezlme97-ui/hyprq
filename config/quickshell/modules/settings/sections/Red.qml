@@ -492,26 +492,19 @@ ColumnLayout {
         title: "Tailscale y ZeroTier"
         headerRight: Mono { tech: true; text: "tailscale · zerotier-cli" }
         readonly property string cmd: Paths.script("hq-vpn")
-        property var ts: ({ installed: false })
+        // Tailscale: el estado lo lleva services/Tailscale.qml (también lo usan la bandeja y el centro de control)
+        readonly property var ts: Tailscale.ts
         property var zt: ({ installed: false, networks: [] })
-        property bool tsBusy: false
 
-        function refresh() { mesh.running = false; mesh.running = true; }
+        function refresh() { mesh.running = false; mesh.running = true; Tailscale.refresh(); }
         function term(args, title) { Pkg.runInTerminal(cmd + " " + args, title); later.restart(); }
         Timer { interval: 8000; running: Shell.settingsSeen; repeat: true; onRunningChanged: if (running) triggered(); onTriggered: ms.refresh() }
         Timer { id: later; interval: 6000; repeat: true; property int n: 0; onTriggered: { ms.refresh(); if (++n > 8) { n = 0; stop(); } } }
         Process {
             id: mesh
             running: true
-            command: [ms.cmd, "mesh"]
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    for (const l of text.split("\n").filter(Boolean)) {
-                        try { const j = JSON.parse(l); if (j.key === "tailscale") ms.ts = j; else ms.zt = j; } catch (e) {}
-                    }
-                    ms.tsBusy = false;
-                }
-            }
+            command: [ms.cmd, "zerotier", "json"]
+            stdout: StdioCollector { onStreamFinished: { try { ms.zt = JSON.parse(text); } catch (e) {} } }
         }
 
         // ---------- Tailscale ----------
@@ -535,8 +528,8 @@ ColumnLayout {
             Sw {
                 visible: ms.ts.installed && ms.ts.service === "active" && ["Running", "Stopped", "Starting"].includes(tsRow.st)
                 checked: tsRow.st === "Running" || tsRow.st === "Starting"
-                enabled: !ms.tsBusy
-                onToggled: v => { ms.tsBusy = true; Quickshell.execDetached([ms.cmd, "tailscale", v ? "up" : "down"]); later.restart(); }
+                enabled: !Tailscale.busy
+                onToggled: v => v ? Tailscale.up() : Tailscale.down()
             }
         }
         // Nodo de salida: sacar todo el tráfico a Internet por otro equipo de la red (tailscale set --exit-node)
@@ -551,8 +544,18 @@ ColumnLayout {
                 Layout.preferredWidth: 220
                 model: [["none", "Ninguno (conexión directa)"]].concat((ms.ts.exitNodes ?? []).map(n => [n.ip, n.name + (n.online ? "" : " · desconectado")]))
                 current: ((ms.ts.exitNodes ?? []).find(n => n.active) ?? { ip: "none" }).ip
-                onPicked: k => { ms.tsBusy = true; Quickshell.execDetached([ms.cmd, "tailscale", "exit", k]); later.restart(); }
+                onPicked: k => Tailscale.setExit(k)
             }
+        }
+
+        // Taildrop: recibir (hq-vpn tailscale receive, lo arranca la sesión) y enviar (Spotlight › Taildrop, FilesQ)
+        SwRow {
+            visible: Tailscale.installed
+            Layout.leftMargin: 46
+            label: "Recibir archivos con Taildrop"
+            sub: "lo que te envíen desde el móvil u otro equipo llega a Descargas con un aviso"
+            key: "taildropReceive"; def: true
+            onToggled: v => Quickshell.execDetached(v ? ["setsid", "-f", ms.cmd, "tailscale", "receive"] : [ms.cmd, "tailscale", "receive", "stop"])
         }
 
         // ---------- ZeroTier ----------

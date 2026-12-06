@@ -432,6 +432,7 @@
   "unsplashCacheMB": 500,
   "rdpServer": false,
   "rdpListen": "tailscale",
+  "taildropReceive": true,
   "rdpOutput": "",
   "rdpPort": 3389,
   "overAmplify": false,
