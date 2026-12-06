@@ -1,5 +1,13 @@
 # Cambios de hyprQ
 
+## [0.64.2] — 2026-12-06
+
+### Mejoras
+- El botón Tailscale del centro de control se puede abrir ya desplegado: `openWith ajustes tailscale`.
+- Recibir con Taildrop recoge cualquier aviso de archivo de Tailscale, sin depender de la forma exacta de su respuesta.
+- `dev/check.sh` abre también la vista `taildrop`.
+- FilesQ 0.19.0 trae «Enviar con Taildrop» (clic derecho sobre archivos).
+
 ## [0.64.1] — 2026-12-06
 
 ### Mejoras

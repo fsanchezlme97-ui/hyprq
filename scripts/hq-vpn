@@ -996,7 +996,8 @@ ts_receive() {
       if curl -sf --unix-socket "$TS_SOCK" -H 'Sec-Tailscale: localapi' \
            'http://local-tailscaled.sock/localapi/v0/files/?waitsec=3600' >"$stage.log" 2>&1 & wait $!; then
         wait=15
-        if grep -q '"Name"' "$stage.log"; then tailscale file get --conflict=rename "$stage" >"$stage.log" 2>&1 || true
+        # (lista vacía = null o []; cualquier otra cosa, a recoger: sin fiarse de la forma exacta de la respuesta)
+        if ! grep -qxE '\s*(null|\[\])?\s*' "$stage.log"; then tailscale file get --conflict=rename "$stage" >"$stage.log" 2>&1 || true
         elif [ $((SECONDS - t)) -lt 2 ]; then sleep 5; fi   # (por si un día no espera: sin vueltas en vacío)
         continue
       fi

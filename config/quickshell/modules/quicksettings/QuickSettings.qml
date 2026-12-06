@@ -31,7 +31,7 @@ Overlay {
     panelWidth: 404
 
     // ── Estado local ───────────────────────────────────────────────
-    property string expanded: ""              // "" | "wifi" | "bt" | "audio" | "dnd" | "ventanas" | "cafe" | "phone" | "pomodoro" | "notas"
+    property string expanded: ""              // "" | "wifi" | "bt" | "audio" | "dnd" | "ventanas" | "cafe" | "phone" | "pomodoro" | "notas" | "tailscale"
     property string pwFor: ""                 // red Wi-Fi que pide contraseña
     property string userName: ""
     property bool hasFace: false
@@ -119,7 +119,7 @@ Overlay {
         function onOpened(v) {
             if (v !== win.view) return;
             // Shell.open("ajustes", "audio" | "dnd" | "wifi" | "bt" | "ventanas") abre con ese desplegable
-            win.expanded = ["audio", "dnd", "wifi", "bt", "ventanas"].includes(Shell.arg) ? Shell.arg : ""; win.pwFor = "";
+            win.expanded = ["audio", "dnd", "wifi", "bt", "ventanas", "tailscale"].includes(Shell.arg) ? Shell.arg : ""; win.pwFor = "";
             agenda.reset(true);   // teclas del calendario (← → días, N nuevo evento)
             notif.reset(Shell.section === "notificaciones" ? Shell.arg : null);
             checks.restart();
