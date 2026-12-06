@@ -1,5 +1,11 @@
 # Cambios de hyprQ
 
+## [0.59.1] — 2026-12-06
+
+### Arreglos
+- **En las otras pantallas, los programas abiertos van junto a los espacios**, como en la principal, en lugar de
+  irse al extremo derecho de la barra sencilla.
+
 ## [0.59.0] — 2026-12-06
 
 ### Rendimiento

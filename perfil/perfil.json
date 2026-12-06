@@ -139,11 +139,11 @@
   "storage",
   "video"
  ],
- "hyprq": "v0.58.1",
+ "hyprq": "v0.59.0",
  "ollama": [
   "gemma4:e4b"
  ],
- "saved": "2026-12-06 13:59",
+ "saved": "2026-12-06 14:12",
  "services": [
   "ufw",
   "cups.socket",
@@ -314,7 +314,7 @@
   "numlock": true,
   "osdOffset": 4,
   "osdPos": "arriba",
-  "palette": "neocarbon",
+  "palette": "oxocarbon",
   "pip": true,
   "pipAuto": false,
   "pipCorner": "sup-der",
@@ -348,7 +348,7 @@
   "themeMode": "oscuro",
   "themeQt": true,
   "timerMin": 10,
-  "transparencia": false,
+  "transparencia": true,
   "wallpaperFps": 30,
   "wallpaperHora": false,
   "wallpaperMotion": true,
