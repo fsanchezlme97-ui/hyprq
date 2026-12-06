@@ -44,6 +44,15 @@ PanelWindow {
     color: "transparent"
     visible: Notifs.popups.length > 0 && !Shell.focusMode && Shell.view !== "ajustes"
     mask: Region { item: flick }
+    // Su sitio en la pantalla, para EdgeGuard (aprox.: la franja de la barra en su mismo borde la reserva la barra)
+    readonly property real barZone: Settings.barEdge - Settings.winGap
+    readonly property string barHere: Shell.barPosFor(screen)
+    readonly property var edgeRect: visible && screen ? {
+        s: screen.name, w: width, h: height,
+        x: atLeft ? 8 + (barHere === "izquierda" ? barZone : 0) : centered ? (screen.width - width) / 2 : screen.width - 8 - width - (barHere === "derecha" ? barZone : 0),
+        y: atTop ? 10 + (barHere === "arriba" ? barZone : 0) : screen.height - 10 - height - (barHere === "abajo" ? barZone : 0)
+    } : null
+    onEdgeRectChanged: Shell.setEdgeRect("avisos", edgeRect)
     property bool replying: false
     onGroupsChanged: {   // olvida los grupos que ya no están
         const keys = groups.map(g => g.key), e = {};

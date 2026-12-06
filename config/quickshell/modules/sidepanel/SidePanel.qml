@@ -64,6 +64,9 @@ PanelWindow {
     property bool reopenAfterAside: false
     readonly property bool pinShown: pinActive && !fsHere && !chatCapturing && !asideForScreen
     readonly property bool shown: Shell.view === "ia" || pinShown
+    // Su sitio en la pantalla, para EdgeGuard (tapa el filo junto al panel)
+    readonly property var edgeRect: shown && screen ? { s: screen.name, x: panel.x, y: panel.y, w: panel.width, h: panel.height } : null
+    onEdgeRectChanged: Shell.setEdgeRect("ia", edgeRect)
     onPinActiveChanged: Shell.sidePinned = pinActive
     function togglePin() {
         const on = !pinPref;

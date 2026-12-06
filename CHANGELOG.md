@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.62.2] — 2026-12-06
+
+### Arreglos
+- **Sin marco negro al abrir un panel**: el asistente, los ajustes rápidos y notificaciones, los desplegables de la
+  barra y los avisos tapaban todo el contorno de la pantalla (arriba y a los lados) para que su desenfoque no recogiera
+  la raya clara del filo. Ahora solo se tapa el filo junto a cada panel pegado a un borde; los centrados, nada.
+
 ## [0.62.1] — 2026-12-06
 
 ### Arreglos

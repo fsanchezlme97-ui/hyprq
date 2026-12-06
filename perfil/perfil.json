@@ -139,11 +139,11 @@
   "storage",
   "video"
  ],
- "hyprq": "v0.62.0",
+ "hyprq": "v0.62.1",
  "ollama": [
   "gemma4:e4b"
  ],
- "saved": "2026-12-06 15:32",
+ "saved": "2026-12-06 15:42",
  "services": [
   "ufw",
   "cups.socket",
@@ -218,7 +218,7 @@
   ],
   "barStatsStyle": "texto",
   "barTransparentEmpty": false,
-  "barTrayFold": true,
+  "barTrayFold": false,
   "barTrayHidden": [],
   "barTrayMax": 3,
   "barWeatherText": false,
