@@ -116,15 +116,19 @@ Singleton {
     // ¿Hay dock en este espacio? Donde las ventanas flotan, o en todos con «Mostrar el dock también en mosaico»
     readonly property bool dockInTiling: Settings.get("dockInTiling", false) === true
     function dockOn(ws: int): bool { return ws > 0 && (isFloat(ws) || dockInTiling); }
-    // Lado del dock en cada pantalla (ajuste "dockPos"): "izquierda" · "derecha" · "abajo" · "arriba" · "auto". Nunca
-    // en el borde de la barra (barPos): ahí se estorbarían. "auto" (por defecto), y un lado elegido que coincida con la
-    // barra: el primero de izquierda, abajo, derecha, arriba que no sea el de la barra ni toque otra pantalla (el cursor
-    // se pasaría a ella en vez de tocar el borde)
+    // Lado del dock en cada pantalla (ajuste "dockPos"): "izquierda" · "derecha" · "abajo" · "arriba" · "auto". Los
+    // lados que admite dependen de la barra de esa pantalla (Shell.barPosFor; dockSides). "auto" (por defecto), y un
+    // lado elegido que no admita: el primero de los admitidos que no toque otra pantalla (el cursor se pasaría a ella
+    // en vez de tocar el borde); si todos la tocan, el primero
     readonly property string dockPos: { const p = Settings.get("dockPos", "auto"); return ["izquierda", "derecha", "abajo", "arriba"].includes(p) ? p : "auto"; }
+    // Barra abajo: dock a la izquierda · arriba: a la izquierda o abajo · a un lado: en cualquier borde menos el suyo
+    function dockSides(bar: string): var {
+        return bar === "abajo" ? ["izquierda"] : bar === "arriba" ? ["izquierda", "abajo"]
+             : ["izquierda", "abajo", "derecha", "arriba"].filter(s => s !== bar);
+    }
     function dockSide(monName: string): string {
-        const bar = Settings.barPos;
-        if (dockPos !== "auto" && dockPos !== bar) return dockPos;
-        const free = ["izquierda", "abajo", "derecha", "arriba"].filter(s => s !== bar);
+        const free = dockSides(Shell.barPosFor({ name: monName }));
+        if (free.includes(dockPos)) return dockPos;
         const ms = HyprClients.monitors, m = ms.find(x => x.name === monName);
         if (!m) return free[0];
         const L = HyprClients.logical(m);

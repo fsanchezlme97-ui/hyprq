@@ -1,5 +1,15 @@
 # Cambios de hyprQ
 
+## [0.60.0] — 2026-12-06
+
+### Novedades
+- **La barra de las otras pantallas va según dónde estén**: si la pantalla está a la izquierda de la principal o
+  encima, la barra va en vertical a la izquierda, centrada; si está a la derecha o debajo, abajo. En vertical lleva
+  también los iconos de los programas abiertos (el consumo, en el globo).
+- **El dock se coloca según la barra**: con la barra abajo, a la izquierda; con la barra arriba, a la izquierda o
+  abajo; con la barra a un lado, en cualquier borde menos el suyo. Vale en cada pantalla con su propia barra, y
+  Ajustes › Escritorio solo ofrece los lados admitidos.
+
 ## [0.59.1] — 2026-12-06
 
 ### Arreglos

@@ -24,7 +24,7 @@ PanelWindow {
         model: ["arriba", "abajo", "izquierda", "derecha"]
         Rectangle {
             required property string modelData
-            visible: modelData !== Settings.barPos
+            visible: modelData !== Shell.barPosFor(win.mon)
             width: modelData === "izquierda" || modelData === "derecha" ? win.w : win.width
             height: modelData === "arriba" || modelData === "abajo" ? win.w : win.height
             x: modelData === "derecha" ? win.width - width : 0

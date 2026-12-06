@@ -68,6 +68,18 @@ Singleton {
     function barModeFor(scr): string { return scr === primaryScreen ? "completa" : "sencilla"; }
     function barAutoHideOn(scr): bool { return scr === primaryScreen ? Settings.barAutoHide : (focusMode && Settings.get("focusHideBar", true)); }
     function barSmartOn(scr): bool { return !barAutoHideOn(scr) && (scr !== primaryScreen || Settings.barSmartHide); }
+    // Borde de la barra en cada pantalla: la principal, el de Ajustes (barPos); las demás, según dónde estén respecto a
+    // la principal: a su izquierda o encima, barra vertical a la izquierda; a su derecha o debajo, abajo. Acepta una
+    // ShellScreen o una QScreen (Window.window.screen): se busca por nombre.
+    function barPosFor(scr): string {
+        const s = Quickshell.screens.find(q => q.name === scr?.name), p = primaryScreen;
+        if (!s || !p || s === p) return Settings.barPos;
+        return sideOf(s.x + s.width / 2 - p.x - p.width / 2, s.y + s.height / 2 - p.y - p.height / 2);
+    }
+    // dx, dy: del centro de la principal al de la otra; manda el eje con más distancia
+    function sideOf(dx: real, dy: real): string { return (Math.abs(dx) >= Math.abs(dy) ? dx : dy) < 0 ? "izquierda" : "abajo"; }
+    Component.onCompleted: console.assert(sideOf(-1920, 0) === "izquierda" && sideOf(1920, 60) === "abajo"
+        && sideOf(0, -1080) === "izquierda" && sideOf(100, 1080) === "abajo", "Shell.sideOf: reglas de la barra secundaria")
 
     // Centro de control: ajustes rápidos, notificaciones y agenda viven en UN panel (vista "ajustes",
     // modules/quicksettings/QuickSettings.qml). Los nombres antiguos siguen valiendo como alias y dicen

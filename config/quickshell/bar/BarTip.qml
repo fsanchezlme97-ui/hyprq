@@ -1,6 +1,7 @@
 // Globo de ayuda de un botón de la barra: una ventana emergente pegada al botón, hacia dentro de la pantalla.
 //   MouseArea { id: ma; hoverEnabled: true }   BarTip { target: ma; text: "Aplicaciones" }
 import QtQuick
+import QtQuick.Window
 import Quickshell
 import ".."
 import "../components"
@@ -9,7 +10,7 @@ PopupWindow {
     id: tip
     required property Item target
     property string text: ""
-    readonly property string side: Settings.barPos
+    readonly property string side: Shell.barPosFor(target?.Window.window?.screen)   // el borde de la barra de su pantalla
     readonly property bool want: (target?.containsMouse ?? false) && !(target?.pressed ?? false)
     onWantChanged: want ? delay.restart() : (delay.stop(), shown = false)
     property bool shown: false

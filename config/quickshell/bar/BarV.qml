@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Hyprland
 import ".."
 import "../components"
 import "../services"
@@ -15,7 +16,7 @@ Item {
     required property var barWindow
     property bool compact: false
     property bool islands: false          // archipiélago: cada grupo en su píldora (BarPill)
-    // Pantalla secundaria: solo sus espacios (sin aplicaciones, chips, bandeja ni estado)
+    // Pantalla secundaria: sus espacios y sus programas abiertos (sin aplicaciones, chips, bandeja ni estado)
     readonly property bool secondary: Shell.barModeFor(barWindow.screen) === "sencilla"
     readonly property var pills: [pillT, pillC, pillB, pillS]
     readonly property real naturalLength: colMain.implicitHeight + 24
@@ -75,6 +76,14 @@ Item {
         spacing: 4
         AppsBtn { id: appsV; side: 26; visible: !root.secondary; Layout.alignment: Qt.AlignHCenter }   // Aplicaciones: logo de la distribución
         Workspaces { id: wsV; visible: Settings.barHas("espacios") || root.secondary; Layout.alignment: Qt.AlignHCenter; screen: root.barWindow.screen; vertical: true }
+        Divider { vertical: false; implicitWidth: 14; visible: usageV.visible; Layout.alignment: Qt.AlignHCenter; Layout.topMargin: 4; Layout.bottomMargin: 4 }
+        WindowUsage {
+            id: usageV
+            vertical: true
+            workspace: Hyprland.monitorFor(root.barWindow.screen)?.activeWorkspace?.id ?? -1
+            visible: root.secondary && groups.length > 0
+            Layout.alignment: Qt.AlignHCenter
+        }
         // Widgets puestos arriba (la isla «izquierda» de Ajustes › Widgets de la barra)
         ColumnLayout {
             id: leftZoneV

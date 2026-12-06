@@ -128,7 +128,7 @@ PanelWindow {
         const iw = imgSize.width, ih = imgSize.height, W = width, H = height;
         if (iw <= 0 || ih <= 0 || W <= 0 || H <= 0) return null;
         const k = Math.max(W / iw, H / ih), vw = W / k, vh = H / k, ox = (iw - vw) / 2, oy = (ih - vh) / 2, f = 0.3;
-        const pos = Settings.barPos;
+        const pos = Shell.barPosFor(win.screen);
         return pos === "abajo" ? Qt.rect(ox, oy + vh * (1 - f), vw, vh * f)
              : pos === "izquierda" ? Qt.rect(ox, oy, vw * f, vh)
              : pos === "derecha" ? Qt.rect(ox + vw * (1 - f), oy, vw * f, vh)

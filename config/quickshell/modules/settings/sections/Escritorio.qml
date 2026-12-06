@@ -244,17 +244,17 @@ ColumnLayout {
             label: "Posición"
             labelWidth: 150
             Seg {
-                // el borde de la barra no se ofrece: ahí se estorbarían
+                // solo los lados que admite la barra de la pantalla principal (WinMode.dockSides)
                 model: [["auto", "Automática"], ["izquierda", "Izquierda"], ["abajo", "Abajo"], ["arriba", "Arriba"], ["derecha", "Derecha"]]
-                    .filter(o => o[0] !== Settings.barPos)
-                current: Settings.get("dockPos", "auto") === Settings.barPos ? "auto" : Settings.get("dockPos", "auto")
+                    .filter(o => o[0] === "auto" || WinMode.dockSides(Settings.barPos).includes(o[0]))
+                current: WinMode.dockSides(Settings.barPos).includes(Settings.get("dockPos", "auto")) ? Settings.get("dockPos", "auto") : "auto"
                 onPicked: k => Settings.set("dockPos", k)
             }
         }
         Txt {
             Layout.fillWidth: true
             muted: true; size: 11.5; wrapMode: Text.WordWrap; elide: Text.ElideNone
-            text: "Nunca en el borde de la barra. Automática: a la izquierda; si ahí está la barra o hay otra pantalla pegada (el cursor se pasaría a ella en vez de tocar el borde), abajo, a la derecha o arriba, por ese orden."
+            text: "Depende de la barra: con la barra abajo, el dock va a la izquierda; con la barra arriba, a la izquierda o abajo; con la barra a un lado, en cualquier borde menos el suyo. Automática: el primero de esos lados (izquierda, abajo, derecha, arriba) que no tenga otra pantalla pegada, para que el cursor no se pase a ella."
         }
         SwRow { label: "Mostrar el dock también en mosaico y desplazamiento"; sub: "en el modo clásico se ve siempre"; key: "dockInTiling" }
         Txt {

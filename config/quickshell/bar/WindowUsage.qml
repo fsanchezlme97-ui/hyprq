@@ -5,16 +5,22 @@
 // proceso con todos sus hijos: SysStats.tree, pestañas de Chrome, apps Electron, lo que corre en una terminal) y
 // memoria propia (sin bibliotecas ni compartida). Orden fijo (los abiertos antes, primero); si hay más de `max`, los
 // que más gastan y «+N».
-// Clic: ir a su ventana (con varias, una tras otra) · clic central: cerrarla.
+// Clic: ir a su ventana (con varias, una tras otra) · clic central: cerrarla. En vertical (barra sencilla a un lado),
+// en columna y sin abrirse: el consumo va en el globo.
 import QtQuick
 import ".."
 import "../components"
 import "../services"
 
-Row {
+Grid {
     id: root
     property int max: 8
     property int workspace: 0             // 0: todos los espacios
+    property bool vertical: false
+    rows: vertical ? -1 : 1
+    columns: vertical ? 1 : -1
+    verticalItemAlignment: Grid.AlignVCenter
+    horizontalItemAlignment: Grid.AlignHCenter
     spacing: 2
     readonly property var groups: {
         const by = {}, order = [];
@@ -91,7 +97,7 @@ Row {
                 // al pasar el cursor el chip se abre y enseña el consumo real (cerrado: solo el icono)
                 Item {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: ma.containsMouse ? info.implicitWidth : 0
+                    width: ma.containsMouse && !root.vertical ? info.implicitWidth : 0
                     height: info.implicitHeight
                     visible: width > 0
                     clip: true
@@ -134,7 +140,6 @@ Row {
             return root.uses.filter(u => !(root.score(u) >= root.cut || u.cpu >= 10)).length;
         }
         visible: hidden > 0
-        anchors.verticalCenter: parent.verticalCenter
         leftPadding: 4; rightPadding: 4
         text: "+" + hidden
         size: 11; muted: true
