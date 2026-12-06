@@ -132,8 +132,9 @@ ColumnLayout {
                 SwRow {
                     label: "Audio mono"; sub: "mismo sonido en ambos oídos"
                     enabled: !!root.has.pactl
-                    key: "monoAudio"; def: false
-                    onToggled: Audio.applySound()   // lo mismo que «Canales» en Ajustes › Sonido
+                    checked: Audio.mono
+                    // para auriculares y parlantes a la vez: borra lo elegido por medio en Ajustes › Sonido
+                    onToggled: v => { Settings.patch({ monoAudio: v }, ["audioMonoBy"]); Audio.applySound(); }
                 }
             }
             Txt { Layout.fillWidth: true; muted: true; size: 11.5; wrapMode: Text.WordWrap; text: "Atajo rápido: Super + Alt + A abre este menú desde cualquier lugar." }

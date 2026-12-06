@@ -6,7 +6,8 @@
 #   hq-audio port <sink> <puerto>   activa ese puerto; si no es de auriculares, apaga el Auto-Mute de la tarjeta
 #                                   para que el parlante suene aunque el auricular siga enchufado
 #   hq-audio ports                  puertos de cada salida (JSON de pactl, resumido)
-#   hq-audio sonido                 aplica monoAudio y audioEq (Ajustes › Sonido): un filtro de PipeWire delante de
+#   hq-audio sonido                 aplica mono (audioMonoBy por auriculares/parlantes; si no, monoAudio) y audioEq
+#                                   (Ajustes › Sonido): un filtro de PipeWire delante de
 #                                   la salida predeterminada (unidad de usuario hq-sonido); sin nada que hacer, lo quita
 #   hq-audio sonido --print         muestra el filtro que generaría (y el perfil elegido)
 set -uo pipefail
@@ -122,7 +123,7 @@ EOF
 }
 
 case "${1:-}" in
-  -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   port)
     sink=${2:?sink}; port=${3:?puerto}
     pactl set-sink-port "$sink" "$port" || exit 1
@@ -137,8 +138,13 @@ case "${1:-}" in
     pactl -f json list sinks 2>/dev/null | jq -c '[.[] | {name, active_port, ports: [.ports[] | {name, description, type, availability}]}]' ;;
   sonido)
     # HQ_MONO / HQ_EQ: lo recién elegido en Ajustes (settings.json se guarda un instante después)
-    mono="${HQ_MONO:-$(setting monoAudio false)}"; prof="${HQ_EQ:-$(setting audioEq off)}"
-    case "$prof" in auriculares|parlantes|off) ;; auto) prof="$(profile_auto)"; [ -n "$prof" ] || prof=parlantes ;; *) prof=off ;; esac
+    medio="$(profile_auto)"; [ -n "$medio" ] || medio=parlantes
+    # Mono o estéreo se recuerda por medio (audioMonoBy: {"auriculares": false, "parlantes": true}); si aún no se
+    # eligió para este, vale monoAudio (Accesibilidad: para todos)
+    mono="${HQ_MONO:-$(setting audioMonoBy '{}' | jq -r --arg m "$medio" 'if has($m) then .[$m] else empty end' 2>/dev/null)}"
+    [ -n "$mono" ] || mono="$(setting monoAudio false)"
+    prof="${HQ_EQ:-$(setting audioEq off)}"
+    case "$prof" in auriculares|parlantes|off) ;; auto) prof=$medio ;; *) prof=off ;; esac
     conf="$STATE/audio/sonido.conf"
     if [ "${2:-}" = --print ]; then echo "# perfil: $prof · mono: $mono"; graph "$mono" "$prof"; exit 0; fi
     if [ "$mono" != true ] && [ "$prof" = off ]; then
@@ -153,5 +159,5 @@ case "${1:-}" in
     systemctl --user stop hq-sonido 2>/dev/null; systemctl --user reset-failed hq-sonido 2>/dev/null
     systemd-run --user -q --unit=hq-sonido --description="hyprQ: sonido mono/estéreo y ecualizado" \
       -p Restart=on-failure -p After=pipewire.service -p PartOf=pipewire.service pipewire -c "$conf" ;;   # se reinicia con PipeWire
-  *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -139,11 +139,11 @@
   "storage",
   "video"
  ],
- "hyprq": "v0.61.1",
+ "hyprq": "v0.61.2",
  "ollama": [
   "gemma4:e4b"
  ],
- "saved": "2026-12-06 15:23",
+ "saved": "2026-12-06 15:29",
  "services": [
   "ufw",
   "cups.socket",
@@ -169,6 +169,9 @@
   "appFontPx": 12,
   "appsInstallMode": "terminal",
   "audioEq": "auto",
+  "audioMonoBy": {
+   "parlantes": true
+  },
   "barAdaptive": true,
   "barAdaptiveStyle": "vidrio",
   "barAlign": "centro",
@@ -307,7 +310,7 @@
    "clima"
   ],
   "lowBatterySaver": false,
-  "monoAudio": true,
+  "monoAudio": false,
   "musicLyrics": true,
   "naturalScroll": true,
   "nightLight": "off",

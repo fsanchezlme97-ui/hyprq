@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.62.0] — 2026-12-06
+
+### Novedades
+- **Mono o estéreo se recuerda por medio** (Ajustes › Sonido › Canales): lo que eliges con los auriculares y con
+  los parlantes se guarda aparte (`audioMonoBy`) y se aplica solo al pasar de uno a otro. «Audio mono» de
+  Accesibilidad sigue valiendo para los dos a la vez.
+
 ## [0.61.2] — 2026-12-06
 
 ### Arreglos

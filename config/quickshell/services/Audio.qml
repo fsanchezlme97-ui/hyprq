@@ -92,20 +92,30 @@ Singleton {
     }
     onSinkChanged: refreshPorts()
 
-    // Mono y ecualización (Ajustes › Sonido y Accesibilidad: monoAudio, audioEq): filtro de PipeWire de hq-audio sonido.
-    // Con lo que hay en memoria: settings.json se guarda un instante después.
-    function applySound(): void {
-        Quickshell.execDetached(["env", "HQ_MONO=" + (Settings.get("monoAudio", false) === true), "HQ_EQ=" + Settings.get("audioEq", "off"),
-                                 Paths.script("hq-audio"), "sonido"]);
+    // Mono y ecualización (Ajustes › Sonido y Accesibilidad: audioMonoBy, monoAudio, audioEq): filtro de PipeWire de
+    // hq-audio sonido. Con lo que hay en memoria: settings.json se guarda un instante después.
+    // medium: auriculares | parlantes según la salida y su puerto (igual que profile_auto en hq-audio)
+    readonly property string medium: /headphone|headset|hands-free|earbud/i.test((ports[sink?.name] ?? "") + " "
+        + (sink?.properties?.["device.form-factor"] ?? "") + " " + (sink?.properties?.["device.icon-name"] ?? "")) ? "auriculares" : "parlantes"
+    // Mono o estéreo se recuerda por medio; si aún no se eligió para este, monoAudio (Accesibilidad: para todos)
+    readonly property var monoBy: Settings.get("audioMonoBy", {}) ?? {}
+    readonly property bool mono: medium in monoBy ? monoBy[medium] === true : Settings.get("monoAudio", false) === true
+    function setMono(v: bool): void {
+        const by = Object.assign({}, monoBy); by[medium] = v;
+        Settings.set("audioMonoBy", by);
+        applySound();
     }
-    // Ecualización automática: al cambiar de salida o de puerto se vuelve a elegir la curva; hq-audio no reinicia el
-    // filtro si es la misma. El cambio de puerto avisa unas veces por la tarjeta y otras solo por la salida (también
+    function applySound(): void {
+        Quickshell.execDetached(["env", "HQ_MONO=" + mono, "HQ_EQ=" + Settings.get("audioEq", "off"), Paths.script("hq-audio"), "sonido"]);
+    }
+    // Al cambiar de salida o de puerto se vuelve a elegir la curva y el mono de ese medio; hq-audio no reinicia el
+    // filtro si es el mismo. El cambio de puerto avisa unas veces por la tarjeta y otras solo por la salida (también
     // al mover el volumen: la espera de portRefresh lo junta en una sola consulta).
-    readonly property bool eqAuto: Settings.get("audioEq", "off") === "auto"
-    readonly property string eqKey: eqAuto && sink ? sink.name + " " + kind(sink) : ""
-    onEqKeyChanged: if (eqKey) applySound()
+    readonly property bool followPort: Settings.get("audioEq", "off") === "auto" || Object.keys(monoBy).length > 0
+    readonly property string soundKey: followPort && sink ? sink.name + " " + medium : ""
+    onSoundKeyChanged: if (soundKey) applySound()
     Process {
-        running: root.eqAuto
+        running: root.followPort
         command: ["pactl", "subscribe"]
         stdout: SplitParser { onRead: line => { if (/'change' on (card|sink) #/.test(line)) portRefresh.restart(); } }
     }

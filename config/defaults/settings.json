@@ -335,6 +335,7 @@
   "visualBell": false,
   "monoAudio": false,
   "audioEq": "off",
+  "audioMonoBy": {},
   "noiseSuppression": false,
   "audioAutoSwitch": true,
   "syncMethod": "git",
