@@ -139,11 +139,11 @@
   "storage",
   "video"
  ],
- "hyprq": "v0.61.0",
+ "hyprq": "v0.61.1",
  "ollama": [
   "gemma4:e4b"
  ],
- "saved": "2026-12-06 15:18",
+ "saved": "2026-12-06 15:23",
  "services": [
   "ufw",
   "cups.socket",
@@ -307,6 +307,7 @@
    "clima"
   ],
   "lowBatterySaver": false,
+  "monoAudio": true,
   "musicLyrics": true,
   "naturalScroll": true,
   "nightLight": "off",

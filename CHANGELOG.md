@@ -1,5 +1,13 @@
 # Cambios de hyprQ
 
+## [0.61.2] — 2026-12-06
+
+### Arreglos
+- **«Ecualizar: Automática» sigue de verdad al puerto**: al pasar de parlantes a auriculares y de vuelta cambia la
+  curva en ambos sentidos (antes solo escuchaba los avisos de la tarjeta, que no siempre llegan). Mover el volumen
+  no reinicia el filtro.
+- **El filtro de sonido no sale en «Volumen por app»**.
+
 ## [0.61.1] — 2026-12-06
 
 ### Arreglos

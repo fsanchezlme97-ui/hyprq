@@ -51,7 +51,7 @@ Singleton {
     readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio)
     readonly property var sinks: nodes.filter(n => n.isSink && !n.isStream && n.name !== "hq_sonido")   // sin el filtro de hq-audio sonido
     readonly property var sources: nodes.filter(n => !n.isSink && !n.isStream && !String(n.name).includes(".monitor"))
-    readonly property var streams: nodes.filter(n => n.isStream && String(n.properties?.["media.class"] ?? "").startsWith("Stream/Output"))
+    readonly property var streams: nodes.filter(n => n.isStream && n.name !== "hq_sonido.salida" && String(n.properties?.["media.class"] ?? "").startsWith("Stream/Output"))
     function nodeName(n): string { return n ? (n.description || n.nickname || n.name || "") : ""; }
     function setDefault(n): void {
         if (!n) return;
@@ -98,15 +98,16 @@ Singleton {
         Quickshell.execDetached(["env", "HQ_MONO=" + (Settings.get("monoAudio", false) === true), "HQ_EQ=" + Settings.get("audioEq", "off"),
                                  Paths.script("hq-audio"), "sonido"]);
     }
-    // Ecualización automática: al cambiar de salida o de puerto (también al enchufar el auricular, que solo avisa por
-    // la tarjeta) se vuelve a elegir la curva; hq-audio no reinicia el filtro si es la misma.
+    // Ecualización automática: al cambiar de salida o de puerto se vuelve a elegir la curva; hq-audio no reinicia el
+    // filtro si es la misma. El cambio de puerto avisa unas veces por la tarjeta y otras solo por la salida (también
+    // al mover el volumen: la espera de portRefresh lo junta en una sola consulta).
     readonly property bool eqAuto: Settings.get("audioEq", "off") === "auto"
     readonly property string eqKey: eqAuto && sink ? sink.name + " " + kind(sink) : ""
     onEqKeyChanged: if (eqKey) applySound()
     Process {
         running: root.eqAuto
         command: ["pactl", "subscribe"]
-        stdout: SplitParser { onRead: line => { if (line.includes("on card")) portRefresh.restart(); } }
+        stdout: SplitParser { onRead: line => { if (/'change' on (card|sink) #/.test(line)) portRefresh.restart(); } }
     }
     function kind(n): string {
         if (!n) return "speakers";
