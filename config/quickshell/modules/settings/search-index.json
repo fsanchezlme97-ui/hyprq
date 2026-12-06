@@ -501,7 +501,7 @@
   {"f": "Sistema", "l": "Importar ajustes", "t": "row", "s": "se mezclan con los actuales · se puede deshacer", "g": "Exportar e importar ajustes"},
   {"f": "Sonido", "l": "Salida", "t": "card"},
   {"f": "Sonido", "l": "Canales", "t": "row", "g": "Salida"},
-  {"f": "Sonido", "l": "Ecualizar", "t": "row", "s": "curva suave para cada tipo de salida; «Automática» la elige según lo que suena", "g": "Salida"},
+  {"f": "Sonido", "l": "Ecualizar", "t": "row", "s": "curva suave", "g": "Salida"},
   {"f": "Sonido", "l": "Sobreamplificar", "t": "row", "s": "permite subir hasta el 150 % · puede distorsionar", "g": "Salida"},
   {"f": "Sonido", "l": "Entrada", "t": "card"},
   {"f": "Sonido", "l": "Supresión de ruido", "t": "row", "g": "Entrada"},

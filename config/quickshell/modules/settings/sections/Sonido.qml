@@ -98,7 +98,7 @@ RowLayout {
             }
             LabeledRow {
                 label: "Canales"; labelWidth: 90
-                hint: "se recuerda para " + (Audio.medium === "auriculares" ? "los auriculares" : "los parlantes") + " · mono: lo mismo por los dos lados"
+                hint: "para " + Audio.medium   // se recuerda por medio
                 Seg {
                     h: 28
                     model: [["estereo", "Estéreo"], ["mono", "Mono"]]
@@ -108,7 +108,7 @@ RowLayout {
             }
             LabeledRow {
                 label: "Ecualizar"; labelWidth: 90
-                hint: "curva suave para cada tipo de salida; «Automática» la elige según lo que suena"
+                hint: "curva suave"
                 Seg {
                     h: 28
                     model: [["off", "No"], ["auto", "Automática"], ["auriculares", "Auriculares"], ["parlantes", "Parlantes"]]
@@ -138,7 +138,7 @@ RowLayout {
                         Rectangle {
                             required property int index
                             readonly property bool lit: index / 26 < Audio.micVolume && !Audio.micMuted
-                            width: (parent.width - 25 * 3) / 26
+                            width: (parent.width - 25 * parent.spacing) / 26
                             height: 6 + ((index * 7) % 5) * 1.6
                             anchors.bottom: parent.bottom
                             radius: 2

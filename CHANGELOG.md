@@ -1,5 +1,11 @@
 # Cambios de hyprQ
 
+## [0.62.1] — 2026-12-06
+
+### Arreglos
+- **El nivel del micrófono ya no se sale de la tarjeta** en Ajustes › Sonido (el ancho de las barras no contaba bien
+  la separación), y las notas de «Canales» y «Ecualizar» ya no se cortan.
+
 ## [0.62.0] — 2026-12-06
 
 ### Novedades
