@@ -334,6 +334,7 @@
   "signInk": "#1a2b6d",
   "visualBell": false,
   "monoAudio": false,
+  "audioEq": "off",
   "noiseSuppression": false,
   "audioAutoSwitch": true,
   "syncMethod": "git",

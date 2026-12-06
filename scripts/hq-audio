@@ -1,14 +1,128 @@
 #!/usr/bin/env bash
 # hq-audio — salidas de una misma tarjeta (p. ej. parlante en la «línea de salida» trasera y auricular en el jack
 # frontal). Al enchufar el auricular, el chip silencia solo el parlante (Auto-Mute); con esto se elige a mano.
-# Lo usa el selector de salidas (components/AudioDevices.qml).
+# Lo usa el selector de salidas (components/AudioDevices.qml). También pone el sonido en mono o estéreo y lo ecualiza.
 #
 #   hq-audio port <sink> <puerto>   activa ese puerto; si no es de auriculares, apaga el Auto-Mute de la tarjeta
 #                                   para que el parlante suene aunque el auricular siga enchufado
 #   hq-audio ports                  puertos de cada salida (JSON de pactl, resumido)
+#   hq-audio sonido                 aplica monoAudio y audioEq (Ajustes › Sonido): un filtro de PipeWire delante de
+#                                   la salida predeterminada (unidad de usuario hq-sonido); sin nada que hacer, lo quita
+#   hq-audio sonido --print         muestra el filtro que generaría (y el perfil elegido)
 set -uo pipefail
+ROOT="${HQ_ROOT:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"
+STATE="$HOME/.local/state/hyprq"
+
+setting() {   # setting <clave> <por defecto>  (settings.json del usuario sobre config/defaults)
+  local v="" f files=()
+  for f in "$ROOT/config/defaults/settings.json" "$HOME/.config/hyprq/settings.json"; do [ -s "$f" ] && files+=("$f"); done
+  [ "${#files[@]}" -gt 0 ] && v="$(jq -nr --arg k "$1" '[inputs] | (.[0] // {}) + (.[1] // {}) | if has($k) and .[$k] != null then .[$k] | tostring else empty end' "${files[@]}" 2>/dev/null)"
+  printf '%s' "${v:-$2}"
+}
+
+# Curvas suaves y genéricas (sin medir el equipo): primero se recorta, y el preamplificador deja margen para que lo
+# que se sube no sature. Cada filtro: tipo frecuencia Q ganancia(dB).
+EQ_auriculares=("bq_lowshelf 105 0.7 3.0"    # graves llenos (curva Harman) sin tapar las voces
+                "bq_peaking 6500 2.0 -2.5")  # menos sibilancia: el pico típico de 6-8 kHz de casi todos
+PRE_auriculares=-3.5
+EQ_parlantes=("bq_highpass 40 0.707 0"       # sin infragraves: el parlante no los da y solo distorsionan
+              "bq_lowshelf 120 0.7 2.0"      # cuerpo
+              "bq_peaking 300 1.0 -2.0"      # menos retumbe de la caja y la habitación
+              "bq_peaking 3000 1.2 1.5"      # voces más claras
+              "bq_highshelf 9000 0.7 1.5")   # aire
+PRE_parlantes=-3.0
+
+# auriculares | parlantes según la salida predeterminada (puerto activo o tipo de aparato, como Audio.kind en QML)
+profile_auto() {
+  local def
+  def="$(pactl get-default-sink 2>/dev/null)"
+  pactl -f json list sinks 2>/dev/null | jq -r --arg s "$def" '
+    .[] | select(.name == $s) | . as $k
+    | [((.ports // [])[] | select(.name == $k.active_port) | .type + " " + .name), (.properties["device.form_factor"] // ""),
+       (.properties["device.icon_name"] // "")] | join(" ") | ascii_downcase
+    | if test("headphone|headset|hands-free|earbud") then "auriculares" else "parlantes" end' | head -n1
+}
+
+# filtro: <mono true|false> <perfil auriculares|parlantes|off>
+graph() {
+  local mono=$1 prof=$2 nodes="" links="" ins outs ch i f t fq q g first last firstL firstR lastL lastR
+  local -a eq=()
+  [ "$prof" != off ] && { local -n _eq="EQ_$prof" _pre="PRE_$prof"; eq=("${_eq[@]}"); }
+  for ch in L R; do
+    if [ "$prof" = off ]; then
+      nodes+="          { type = builtin name = copia$ch label = copy }"$'\n'; first="copia$ch"; last="copia$ch"
+    else
+      nodes+="          { type = builtin name = pre$ch label = linear control = { \"Mult\" = $(awk -v d="$_pre" 'BEGIN { printf "%.4f", 10 ^ (d / 20) }') \"Add\" = 0.0 } }"$'\n'
+      first="pre$ch"; last="pre$ch"; i=0
+      for f in "${eq[@]}"; do
+        read -r t fq q g <<<"$f"; i=$((i + 1))
+        if [ "$t" = bq_highpass ]; then
+          nodes+="          { type = builtin name = eq$ch$i label = $t control = { \"Freq\" = $fq \"Q\" = $q } }"$'\n'
+        else
+          nodes+="          { type = builtin name = eq$ch$i label = $t control = { \"Freq\" = $fq \"Q\" = $q \"Gain\" = $g } }"$'\n'
+        fi
+        links+="          { output = \"$last:Out\" input = \"eq$ch$i:In\" }"$'\n'; last="eq$ch$i"
+      done
+    fi
+    if [ "$ch" = L ]; then firstL=$first lastL=$last; else firstR=$first lastR=$last; fi
+  done
+  if [ "$mono" = true ]; then
+    # Los dos canales sumados a la mitad: lo que suena en el centro mantiene su volumen y nada se pierde por un lado
+    nodes+='          { type = builtin name = mono label = mixer control = { "Gain 1" = 0.5 "Gain 2" = 0.5 } }'$'\n'
+    links+="          { output = \"mono:Out\" input = \"$firstL:In\" }"$'\n'"          { output = \"mono:Out\" input = \"$firstR:In\" }"$'\n'
+    ins='"mono:In 1" "mono:In 2"'
+  else
+    ins="\"$firstL:In\" \"$firstR:In\""
+  fi
+  outs="\"$lastL:Out\" \"$lastR:Out\""
+  local desc="Sonido de hyprQ ($([ "$mono" = true ] && echo mono || echo estéreo)$([ "$prof" != off ] && echo ", ecualizado para $prof"))"
+  cat <<EOF
+# Generado por hq-audio sonido (Ajustes › Sonido: monoAudio y audioEq). No lo edites: se rehace al cambiar los ajustes.
+context.properties = { log.level = 0 }
+context.spa-libs = {
+  audio.convert.* = audioconvert/libspa-audioconvert
+  support.*       = support/libspa-support
+}
+context.modules = [
+  { name = libpipewire-module-rt args = { } flags = [ ifexists nofail ] }
+  { name = libpipewire-module-protocol-native }
+  { name = libpipewire-module-client-node }
+  { name = libpipewire-module-adapter }
+  { name = libpipewire-module-filter-chain
+    args = {
+      node.description = "$desc"
+      media.name       = "$desc"
+      filter.graph = {
+        nodes = [
+$nodes        ]
+        links = [
+$links        ]
+        inputs  = [ $ins ]
+        outputs = [ $outs ]
+      }
+      audio.channels = 2
+      audio.position = [ FL FR ]
+      # Filtro «inteligente» de WirePlumber: se pone solo delante de la salida predeterminada, que sigue siendo la
+      # misma (el selector de salidas, el volumen y el cambio a Bluetooth no notan nada)
+      capture.props = {
+        node.name         = "hq_sonido"
+        media.class       = Audio/Sink
+        filter.smart      = true
+        filter.smart.name = "hq-sonido"
+      }
+      playback.props = {
+        node.name        = "hq_sonido.salida"
+        node.passive     = true
+        stream.dont-remix = true
+      }
+    }
+  }
+]
+EOF
+}
+
 case "${1:-}" in
-  -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   port)
     sink=${2:?sink}; port=${3:?puerto}
     pactl set-sink-port "$sink" "$port" || exit 1
@@ -21,5 +135,22 @@ case "${1:-}" in
     fi ;;
   ports)
     pactl -f json list sinks 2>/dev/null | jq -c '[.[] | {name, active_port, ports: [.ports[] | {name, description, type, availability}]}]' ;;
-  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  sonido)
+    # HQ_MONO / HQ_EQ: lo recién elegido en Ajustes (settings.json se guarda un instante después)
+    mono="${HQ_MONO:-$(setting monoAudio false)}"; prof="${HQ_EQ:-$(setting audioEq off)}"
+    case "$prof" in auriculares|parlantes|off) ;; auto) prof="$(profile_auto)"; [ -n "$prof" ] || prof=parlantes ;; *) prof=off ;; esac
+    conf="$STATE/audio/sonido.conf"
+    if [ "${2:-}" = --print ]; then echo "# perfil: $prof · mono: $mono"; graph "$mono" "$prof"; exit 0; fi
+    if [ "$mono" != true ] && [ "$prof" = off ]; then
+      systemctl --user stop hq-sonido 2>/dev/null; rm -f "$conf"; exit 0
+    fi
+    mkdir -p "$STATE/audio"
+    new="$(graph "$mono" "$prof")"
+    # Mismo filtro y en marcha: nada (al cambiar de puerto se llama a menudo y reiniciarlo corta el sonido un instante)
+    [ "$new" = "$(cat "$conf" 2>/dev/null)" ] && systemctl --user -q is-active hq-sonido && exit 0
+    printf '%s\n' "$new" > "$conf"
+    systemctl --user stop hq-sonido 2>/dev/null; systemctl --user reset-failed hq-sonido 2>/dev/null
+    systemd-run --user -q --unit=hq-sonido --description="hyprQ: sonido mono/estéreo y ecualizado" \
+      -p Restart=on-failure pipewire -c "$conf" ;;
+  *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

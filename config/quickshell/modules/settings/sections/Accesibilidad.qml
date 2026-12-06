@@ -17,21 +17,19 @@ ColumnLayout {
     property var has: ({})
     property bool orcaOn: false
     property bool oskOn: false
-    property bool monoOn: false
     Process {
         id: probe
         running: true
         command: ["sh", "-c", "for b in orca wvkbd-mobintl squeekboard livecaptions nerd-dictation pactl; do command -v $b >/dev/null && echo has:$b; done; "
             + "flatpak list --app --columns=application 2>/dev/null | grep -q LiveCaptions && echo has:livecaptions-flatpak; "
-            + "pgrep -x orca >/dev/null && echo on:orca; (pgrep -x wvkbd-mobintl || pgrep -x squeekboard) >/dev/null && echo on:osk; pactl list short sinks 2>/dev/null | grep -q hq-mono && echo on:mono"]
+            + "pgrep -x orca >/dev/null && echo on:orca; (pgrep -x wvkbd-mobintl || pgrep -x squeekboard) >/dev/null && echo on:osk"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const h = {}; text.split("\n").filter(x => x.startsWith("has:")).forEach(x => h[x.slice(4)] = true); root.has = h;
-                root.orcaOn = text.includes("on:orca"); root.oskOn = text.includes("on:osk"); root.monoOn = text.includes("on:mono");
+                root.orcaOn = text.includes("on:orca"); root.oskOn = text.includes("on:osk");
             }
         }
     }
-    Timer { id: reprobe; interval: 1500; onTriggered: { probe.running = false; probe.running = true; } }
     readonly property string osk: has["wvkbd-mobintl"] ? "wvkbd-mobintl" : has["squeekboard"] ? "squeekboard" : ""
     readonly property bool hcOn: Settings.get("highContrast", false) && Settings.get("reduceTransparency", false)
     readonly property bool bigTextOn: Settings.get("fontScale", 1) >= 1.25
@@ -134,13 +132,8 @@ ColumnLayout {
                 SwRow {
                     label: "Audio mono"; sub: "mismo sonido en ambos oídos"
                     enabled: !!root.has.pactl
-                    checked: root.monoOn
-                    onToggled: v => {
-                        Quickshell.execDetached(["sh", "-c", v
-                            ? "m=$(pactl get-default-sink); pactl load-module module-remap-sink sink_name=hq-mono sink_properties=device.description=Mono master=$m channels=2 channel_map=mono,mono >/dev/null && pactl set-default-sink hq-mono"
-                            : "for i in $(pactl list short modules | awk '/sink_name=hq-mono/{print $1}'); do pactl unload-module $i; done"]);
-                        root.monoOn = v; Settings.set("monoAudio", v); reprobe.restart();
-                    }
+                    key: "monoAudio"; def: false
+                    onToggled: Audio.applySound()   // lo mismo que «Canales» en Ajustes › Sonido
                 }
             }
             Txt { Layout.fillWidth: true; muted: true; size: 11.5; wrapMode: Text.WordWrap; text: "Atajo rápido: Super + Alt + A abre este menú desde cualquier lugar." }

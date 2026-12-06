@@ -4,7 +4,7 @@ pragma Singleton
 //   sinks / sources (dispositivos), streams (apps reproduciendo), kind(n) → "bluetooth" | "headphones" |
 //   "hdmi" | "usb" | "speakers" | "mic" | "webcam", kindIcon(n), kindLabel(n), nodeName(n), appName(s), appIcon(s),
 //   setDefault(n), refreshPorts() (puerto activo de cada salida con «pactl -f json list sinks») y portSets/setPort()
-//   para elegir entre parlante y auricular de la misma tarjeta (scripts/hq-audio).
+//   para elegir entre parlante y auricular de la misma tarjeta (scripts/hq-audio), applySound() (mono y ecualización).
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -49,7 +49,7 @@ Singleton {
 
     // ── Listas de dispositivos y apps ──
     readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio)
-    readonly property var sinks: nodes.filter(n => n.isSink && !n.isStream)
+    readonly property var sinks: nodes.filter(n => n.isSink && !n.isStream && n.name !== "hq_sonido")   // sin el filtro de hq-audio sonido
     readonly property var sources: nodes.filter(n => !n.isSink && !n.isStream && !String(n.name).includes(".monitor"))
     readonly property var streams: nodes.filter(n => n.isStream && String(n.properties?.["media.class"] ?? "").startsWith("Stream/Output"))
     function nodeName(n): string { return n ? (n.description || n.nickname || n.name || "") : ""; }
@@ -91,6 +91,23 @@ Singleton {
         }
     }
     onSinkChanged: refreshPorts()
+
+    // Mono y ecualización (Ajustes › Sonido y Accesibilidad: monoAudio, audioEq): filtro de PipeWire de hq-audio sonido.
+    // Con lo que hay en memoria: settings.json se guarda un instante después.
+    function applySound(): void {
+        Quickshell.execDetached(["env", "HQ_MONO=" + (Settings.get("monoAudio", false) === true), "HQ_EQ=" + Settings.get("audioEq", "off"),
+                                 Paths.script("hq-audio"), "sonido"]);
+    }
+    // Ecualización automática: al cambiar de salida o de puerto (también al enchufar el auricular, que solo avisa por
+    // la tarjeta) se vuelve a elegir la curva; hq-audio no reinicia el filtro si es la misma.
+    readonly property bool eqAuto: Settings.get("audioEq", "off") === "auto"
+    readonly property string eqKey: eqAuto && sink ? sink.name + " " + kind(sink) : ""
+    onEqKeyChanged: if (eqKey) applySound()
+    Process {
+        running: root.eqAuto
+        command: ["pactl", "subscribe"]
+        stdout: SplitParser { onRead: line => { if (line.includes("on card")) portRefresh.restart(); } }
+    }
     function kind(n): string {
         if (!n) return "speakers";
         const p = n.properties ?? {}, name = String(n.name ?? "").toLowerCase();

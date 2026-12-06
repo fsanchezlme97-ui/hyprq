@@ -124,7 +124,7 @@ Scope {
         onTriggered: {
             const c = ['m="${XDG_RUNTIME_DIR:-/tmp}/hq-session-started"; [ -e "$m" ] && exit 0; touch "$m"'];
             if (Settings.get("osk", false)) c.push("(command -v wvkbd-mobintl >/dev/null && setsid wvkbd-mobintl -H 0 >/dev/null 2>&1 &) || (command -v squeekboard >/dev/null && setsid squeekboard >/dev/null 2>&1 &)");
-            if (Settings.get("monoAudio", false)) c.push("pactl list short sinks | grep -q hq-mono || { s=$(pactl get-default-sink); pactl load-module module-remap-sink sink_name=hq-mono sink_properties=device.description=Mono master=$s channels=2 channel_map=mono,mono >/dev/null && pactl set-default-sink hq-mono; }");
+            if (Settings.get("monoAudio", false) || Settings.get("audioEq", "off") !== "off") c.push(Paths.script("hq-audio") + " sonido");
             if (Settings.get("noiseSuppression", false)) c.push("pgrep -x easyeffects >/dev/null || setsid easyeffects --gapplication-service >/dev/null 2>&1 &");
             if (Settings.get("wallpaperOnStart", false))
                 c.push("sleep 2; HQ_QUIET=1 " + Paths.script("hq-wallpaper") + (Settings.get("wallpaperRandom", false) ? " random" : " next"));

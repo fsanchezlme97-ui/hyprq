@@ -1,5 +1,18 @@
 # Cambios de hyprQ
 
+## [0.61.0] — 2026-12-06
+
+### Novedades
+- **Sonido mono o estéreo y ecualizado** (Ajustes › Sonido): «Canales» elige estéreo o mono (los dos lados sumados,
+  también en Accesibilidad) y «Ecualizar» aplica una curva suave para auriculares (graves llenos, menos sibilancia) o
+  para parlantes (sin infragraves que distorsionan, menos retumbe, voces más claras y aire). «Automática» la elige
+  según la salida y su puerto, también al enchufar el auricular. Con margen para no saturar y sin paquetes nuevos:
+  un filtro de PipeWire (`hq-audio sonido`) que se pone solo delante de la salida predeterminada, que no cambia.
+
+### Arreglos
+- **El login sale en la pantalla principal** (`primaryMonitor`, que hq-greeter-sync le copia; si no está conectada,
+  en la más grande) en lugar de en la primera que encuentra, que dependía del orden de las tarjetas.
+
 ## [0.60.0] — 2026-12-06
 
 ### Novedades

@@ -40,7 +40,7 @@ Cada función de hyprQ tiene un script o comando que funciona solo. Quickshell e
 
 ## Audio y dispositivos
 
-- **hq-audio** — cambia de puerto de audio (auriculares, altavoces, Auto-Mute).
+- **hq-audio** — cambia de puerto de audio (auriculares, altavoces, Auto-Mute); `hq-audio sonido` pone el sonido en mono o estéreo y lo ecualiza para auriculares o parlantes (`monoAudio`, `audioEq`).
 - **hq-devices** — memorias USB, tarjetas SD e imágenes de disco (montar, expulsar).
 - **hq-caffeine** — modo cafeína: evita apagado/ Bloqueo por inactividad.
 

@@ -18,6 +18,7 @@
 //              y, si está, manda sobre «palette».  defaultUser: usuario preseleccionado la primera vez.
 //     widgets: lo que se ve (reloj fecha equipo bateria red teclado energia; la accesibilidad siempre)
 //     curtain: false = sin cortina, el formulario directamente (también tras 90 s sin tocar nada)
+//     primaryMonitor: pantalla del formulario (p. ej. DP-1; HQ_GREETER_PRIMARY en la vista previa); si falta, la más grande
 //
 // Vista previa sin greetd (no inicia nada, imprime el comando):
 //   HQ_GREETER_PREVIEW=1 qs -p greeter/quickshell                  (contraseña «error» → simula fallo)
@@ -55,6 +56,10 @@ ShellRoot {
     // La accesibilidad no se puede quitar: quien la necesita no podría volver a activarla.
     readonly property var widgets: Array.isArray(cfg.widgets) ? cfg.widgets : ["reloj", "fecha", "equipo", "bateria", "red", "teclado", "energia"]
     function has(w): bool { return widgets.includes(w); }
+    // Pantalla del formulario: la principal del escritorio (primaryMonitor, que copia hq-greeter-sync); si no está
+    // conectada, la más grande (como Shell.qml). screens[0] dependía del orden de las tarjetas.
+    readonly property var primaryScreen: Quickshell.screens.find(s => s.name === (Quickshell.env("HQ_GREETER_PRIMARY") || cfg.primaryMonitor))
+        ?? Quickshell.screens.reduce((a, s) => !a || s.width * s.height > a.width * a.height ? s : a, null)
     readonly property bool useCurtain: Quickshell.env("HQ_GREETER_OPEN") !== "1" && cfg.curtain !== false
     onUseCurtainChanged: if (!useCurtain) curtain = false
     readonly property var fallbackPalette: ({ bg: "#14151B", s1: "#1C1D24", s3: "#272832", s4: "#31323D", p: "#EDBFA5", onP: "#4A2414",
@@ -797,7 +802,7 @@ ShellRoot {
         PanelWindow {
             id: win
             required property var modelData
-            readonly property bool primary: modelData === Quickshell.screens[0]
+            readonly property bool primary: modelData === root.primaryScreen
             screen: modelData
             color: th.bg
             WlrLayershell.layer: WlrLayer.Overlay

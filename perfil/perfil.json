@@ -139,11 +139,11 @@
   "storage",
   "video"
  ],
- "hyprq": "v0.59.1",
+ "hyprq": "v0.60.0",
  "ollama": [
   "gemma4:e4b"
  ],
- "saved": "2026-12-06 14:24",
+ "saved": "2026-12-06 15:16",
  "services": [
   "ufw",
   "cups.socket",
@@ -168,6 +168,7 @@
   "animado": true,
   "appFontPx": 12,
   "appsInstallMode": "terminal",
+  "audioEq": "auto",
   "barAdaptive": true,
   "barAdaptiveStyle": "vidrio",
   "barAlign": "centro",

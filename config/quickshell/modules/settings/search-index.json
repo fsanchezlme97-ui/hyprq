@@ -500,6 +500,8 @@
   {"f": "Sistema", "l": "Exportar ajustes", "t": "row", "s": "una copia de settings.json, en Documentos", "g": "Exportar e importar ajustes"},
   {"f": "Sistema", "l": "Importar ajustes", "t": "row", "s": "se mezclan con los actuales · se puede deshacer", "g": "Exportar e importar ajustes"},
   {"f": "Sonido", "l": "Salida", "t": "card"},
+  {"f": "Sonido", "l": "Canales", "t": "row", "s": "mono: lo mismo por los dos lados", "g": "Salida"},
+  {"f": "Sonido", "l": "Ecualizar", "t": "row", "s": "curva suave para cada tipo de salida; «Automática» la elige según lo que suena", "g": "Salida"},
   {"f": "Sonido", "l": "Sobreamplificar", "t": "row", "s": "permite subir hasta el 150 % · puede distorsionar", "g": "Salida"},
   {"f": "Sonido", "l": "Entrada", "t": "card"},
   {"f": "Sonido", "l": "Supresión de ruido", "t": "row", "g": "Entrada"},
@@ -572,7 +574,7 @@
   "Raton": ["clickMethod", "disableWhileTyping", "gesture3Down", "gesture3Up", "gesture4Down", "gesture4Up", "gestureInertia", "leftHanded", "middlePaste", "mouseAccel", "mouseNatural", "mouseScroll", "mouseSpeed", "naturalScroll", "tabletLeftHanded", "tabletOutput", "tapAndDrag", "tapToClick", "touchpadNames", "touchpadScroll", "touchpadScrollFactor", "touchpadSpeed"],
   "Remoto": ["rdpListen", "rdpOutput", "rdpServer", "remoteClient", "remoteHosts", "vncListen", "vncOutput"],
   "Sistema": ["hfUpdateCheck", "safeModeCrashLimit", "updatesFirmware", "updatesFlatpak", "updatesMode", "updatesSnapshot"],
-  "Sonido": ["audioAutoSwitch", "musicLyrics", "noiseSuppression", "overAmplify", "systemSounds"],
+  "Sonido": ["audioAutoSwitch", "audioEq", "monoAudio", "musicLyrics", "noiseSuppression", "overAmplify", "systemSounds"],
   "Teclado": ["capsEscape", "kbLayouts", "kbRepeatDelay", "kbRepeatRate", "kbSwitch", "keybinds", "numlock"],
   "Usuarios": ["profileCard"]
 }}

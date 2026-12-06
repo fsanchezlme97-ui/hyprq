@@ -1,7 +1,8 @@
 // Ajustes › Sonido — salida y entrada predeterminadas (PipeWire), volumen del micrófono, supresión de ruido
 // (EasyEffects), cambio automático a auriculares (Daemons.qml), volumen por app (streams de PipeWire; listas
 // compartidas con los ajustes rápidos: components/AudioDevices.qml y AudioStreams.qml), balance,
-// sobreamplificar (overAmplify → Audio.maxVolume y 60-binds.py), perfil de cada tarjeta (pactl set-card-profile,
+// sobreamplificar (overAmplify → Audio.maxVolume y 60-binds.py), mono o estéreo y ecualización (monoAudio, audioEq →
+// Audio.applySound → hq-audio sonido), perfil de cada tarjeta (pactl set-card-profile,
 // p. ej. A2DP / manos libres) y sonidos del sistema (systemSounds + gsettings org.gnome.desktop.sound).
 import QtQuick
 import QtQuick.Layouts
@@ -94,6 +95,26 @@ RowLayout {
                     }
                 }
                 Txt { text: "D"; muted: true; size: 11; weight: Font.DemiBold }
+            }
+            LabeledRow {
+                label: "Canales"; labelWidth: 90
+                hint: "mono: lo mismo por los dos lados"
+                Seg {
+                    h: 28
+                    model: [["estereo", "Estéreo"], ["mono", "Mono"]]
+                    current: Settings.get("monoAudio", false) === true ? "mono" : "estereo"
+                    onPicked: k => { Settings.set("monoAudio", k === "mono"); Audio.applySound(); }
+                }
+            }
+            LabeledRow {
+                label: "Ecualizar"; labelWidth: 90
+                hint: "curva suave para cada tipo de salida; «Automática» la elige según lo que suena"
+                Seg {
+                    h: 28
+                    model: [["off", "No"], ["auto", "Automática"], ["auriculares", "Auriculares"], ["parlantes", "Parlantes"]]
+                    current: Settings.get("audioEq", "off")
+                    onPicked: k => { Settings.set("audioEq", k); Audio.applySound(); }
+                }
             }
             SwRow {
                 label: "Sobreamplificar"; sub: "permite subir hasta el 150 % · puede distorsionar"

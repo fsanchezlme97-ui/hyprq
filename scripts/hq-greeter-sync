@@ -82,6 +82,7 @@ G_BG="$(setting greeterBg fondo)"
 G_WALL="$(setting greeterWallpaper "")"
 G_SCENE="$(setting greeterScene "")"
 G_CURTAIN="$(setting greeterCurtain true)"
+G_PRIMARY="$(setting primaryMonitor "")"   # pantalla del formulario (si no, el login usa la más grande)
 G_WIDGETS="$(setting greeterWidgets '["reloj","fecha","equipo","bateria","red","teclado","energia"]')"
 jq -e 'type == "array"' <<<"$G_WIDGETS" >/dev/null 2>&1 || G_WIDGETS='["reloj","fecha","equipo","bateria","red","teclado","energia"]'
 
@@ -123,10 +124,11 @@ build_live_json() { # $1 = fondo fijo · $2 = vídeo ("" = sin vídeo)
   local base='{}'
   [ -r "$LIVE/greeter.json" ] && jq -e 'type == "object"' "$LIVE/greeter.json" >/dev/null 2>&1 && base="$(jq -c . "$LIVE/greeter.json")"
   jq -n --argjson base "$base" --argjson theme "$THEME_JSON" --arg wall "$1" --arg vid "$2" --arg user "${USER:-$(id -un)}" \
-        --arg when "$(date -Iseconds)" --arg scene "$G_SCENE" --argjson widgets "$G_WIDGETS" --arg curtain "$G_CURTAIN" '
-    ($base | del(.wallpaperVideo, .wallpaper, .scene))
+        --arg when "$(date -Iseconds)" --arg scene "$G_SCENE" --arg primary "$G_PRIMARY" --argjson widgets "$G_WIDGETS" --arg curtain "$G_CURTAIN" '
+    ($base | del(.wallpaperVideo, .wallpaper, .scene, .primaryMonitor))
     + { widgets: $widgets, curtain: ($curtain != "false") }
     + (if $scene != "" then { scene: $scene } else {} end)
+    + (if $primary != "" then { primaryMonitor: $primary } else {} end)
     + (if $theme != null then { theme: $theme } else {} end)
     + (if $wall != "" then { wallpaper: $wall } else {} end)
     + (if $vid != "" then { wallpaperVideo: $vid } else {} end)
