@@ -29,15 +29,6 @@ Singleton {
     property bool sidePinned: false
     property bool sideShown: false
     property bool sideHidden: false
-    // Paneles abiertos (clave → { s: pantalla, x, y, w, h } en píxeles de la pantalla): EdgeGuard tapa el filo solo
-    // junto a los que van pegados a un borde. Los ponen Overlay, ChipPopup, SidePanel y NotificationPopups.
-    property var edgeRects: ({})
-    function setEdgeRect(key: string, r): void {
-        if (!r && !(key in edgeRects)) return;
-        const e = Object.assign({}, edgeRects);
-        if (r) e[key] = r; else delete e[key];
-        edgeRects = e;
-    }
     // Barra escondida a mano en esta sesión (Super + J → hf:barra; IPC shell toggleBar): vuelve al llevar el cursor al borde
     property bool barHidden: false
     // Ajustes abierto y a la vista (en el espacio activo de una pantalla, sin minimizar; lo pone SettingsApp.qml):

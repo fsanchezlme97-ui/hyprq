@@ -587,9 +587,6 @@ Scope {
                 wsId: perScreen.wsId
             }
 
-            // ===== Filo de la pantalla tapado mientras hay un panel (que su desenfoque no recoja luz) · EdgeGuard.qml =====
-            EdgeGuard { mon: perScreen.modelData }
-
             // ===== Barra de título de la ventana activa en los espacios flotantes · TitleBar.qml =====
             TitleBar {
                 screen: perScreen.modelData

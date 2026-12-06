@@ -41,9 +41,6 @@ PanelWindow {
     property bool ready: false
     Component.onCompleted: Qt.callLater(() => { win.ready = true; if (win.warmup && !win.shown) win.warming = true; })
     readonly property bool shown: ready && Shell.view === view
-    // Su sitio en la pantalla, para EdgeGuard (tapa el filo junto al panel)
-    readonly property var edgeRect: shown && screen ? { s: screen.name, x: panel.x, y: panel.y, w: panel.width, h: panel.height } : null
-    onEdgeRectChanged: Shell.setEdgeRect("ov:" + view, edgeRect)
     default property alias content: panel.data
     property alias panel: panel
     signal escapePressed()

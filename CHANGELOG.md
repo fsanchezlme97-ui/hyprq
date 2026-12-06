@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.63.2] — 2026-12-06
+
+### Cambios
+- **Sin raya oscura junto al centro de notificaciones, el asistente y los demás paneles**: se quita la tapa del filo
+  de la pantalla (0.57.1). El hueco entre el panel y el borde queda como entre las ventanas; con una ventana detrás
+  puede verse una línea clara en el filo del panel.
+
 ## [0.63.1] — 2026-12-06
 
 ### Cambios
