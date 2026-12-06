@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.63.1] — 2026-12-06
+
+### Cambios
+- **La barra de las otras pantallas es como la principal, solo con su parte izquierda**: ocupa todo el borde de
+  abajo (no una isla en el centro) y lleva el botón de Aplicaciones con el logo de la distribución, los espacios y
+  los programas abiertos con su consumo.
+
 ## [0.63.0] — 2026-12-06
 
 ### Novedades

@@ -202,7 +202,7 @@ ColumnLayout {
             visible: Quickshell.screens.length > 1
             Layout.fillWidth: true
             muted: true; size: 11.5; wrapMode: Text.WordWrap; elide: Text.ElideNone
-            text: "Esto vale para la pantalla principal. En las demás la barra es sencilla (sus espacios y lo que gasta cada programa abierto en el espacio activo), va abajo en el centro y siempre se retrae."
+            text: "Esto vale para la pantalla principal. En las demás la barra es sencilla (sus espacios y lo que gasta cada programa abierto en el espacio activo), va abajo como esta pero solo con su parte izquierda, y siempre se retrae."
         }
         // bar/WindowUsage.qml: CPU y memoria al lado del icono de cada programa abierto (barWinUsage)
         SwRow { label: "Consumo de los programas a la vista"; sub: "CPU y memoria junto al icono de cada ventana abierta · apagado: al pasar el cursor"; key: "barWinUsage"; def: true }

@@ -17,8 +17,8 @@ Item {
     required property var barWindow
     property bool compact: false          // isla central: los tres grupos seguidos, sin huecos
     property bool islands: false          // archipiélago: cada grupo en su propia píldora (BarPill)
-    // Pantalla secundaria: sus espacios y, junto a ellos, sus programas abiertos, como en la principal (sin
-    // aplicaciones, onda, chips, bandeja ni estado)
+    // Pantalla secundaria: la parte izquierda de la principal (Aplicaciones, sus espacios y sus programas abiertos),
+    // sin onda, chips, bandeja ni estado
     readonly property bool secondary: Shell.barModeFor(barWindow.screen) === "sencilla"
     // Píldoras del archipiélago (Bar.qml las usa de máscara para el ratón)
     readonly property var pills: [pillL, pillC, pillR, pillS]
@@ -55,7 +55,7 @@ Item {
         x: 3
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
-        AppsBtn { id: apps; visible: !root.secondary }   // Aplicaciones (Spotlight): logo de la distribución
+        AppsBtn { id: apps }   // Aplicaciones (Spotlight): logo de la distribución
         Workspaces { id: ws; visible: Settings.barHas("espacios") || root.secondary; screen: root.barWindow.screen }
         Divider { visible: ws.visible && title.visible }
         // Ventanas del espacio activo de esta pantalla (módulo «titulo»): el icono de cada programa con su consumo

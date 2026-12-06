@@ -8,8 +8,8 @@
 //                        sin distracciones si «Ocultar la barra» está activo; antes barAutoHide) · "retraer"
 //                        (se esconde mientras haya una ventana no flotante en el espacio activo de su pantalla y no
 //                        reserva sitio; vuelve con el cursor en el borde)
-//   (otras pantallas)    sencilla: espacios y consumo por programa, siempre en «retraer» (Shell.barModeFor);
-//                        abajo (Shell.barPosFor), en una isla centrada
+//   (otras pantallas)    sencilla: abajo (Shell.barPosFor) y con la forma de la principal, pero solo su parte izquierda
+//                        (Aplicaciones, espacios y consumo por programa); siempre en «retraer» (Shell.barModeFor)
 //   (Transparencia)      la barra es de vidrio esmerilado como la de macOS (Theme.glass = Theme.frost, el mismo de los
 //                        paneles y el dock); el contenido con los colores del tema (acento, onda, paleta)
 //   visualBell           parpadea al llegar un aviso (alerta visual en vez de sonido)
@@ -30,10 +30,8 @@ PanelWindow {
     readonly property string pos: Shell.barPosFor(screen)
     readonly property bool floating: Settings.barFloating
     readonly property bool vertical: pos === "izquierda" || pos === "derecha"
-    // Barra sencilla: isla centrada en el borde (solo lleva espacios y programas)
-    readonly property bool sideIsland: Shell.barModeFor(screen) === "sencilla"
-    readonly property bool island: Settings.barIsland || sideIsland
-    readonly property bool archi: Settings.barArchipelago && !sideIsland
+    readonly property bool island: Settings.barIsland
+    readonly property bool archi: Settings.barArchipelago
     readonly property int off: Settings.barOffset
     // Como Settings.barThickness / barScale, pero con la orientación de esta pantalla
     readonly property int thickness: vertical ? Settings.barSize + 2 : Settings.barSize - 2 - (floating ? 2 : 0)
@@ -136,7 +134,7 @@ PanelWindow {
             // Hueco libre a lo largo del borde, repartido según la alineación (isla)
             // (con el largo animado: el borde alineado se queda quieto mientras crece o encoge)
             readonly property real shown: bar.vertical ? height : width
-            readonly property string align: bar.sideIsland ? "centro" : Settings.barAlign
+            readonly property string align: Settings.barAlign
             readonly property real along: align === "inicio" ? 0 : align === "fin" ? full - shown : (full - shown) / 2
             x: bar.vertical ? (bar.pos === "izquierda" ? bar.inner : 0) : along
             y: bar.vertical ? along : (bar.pos === "arriba" ? bar.inner : 0)

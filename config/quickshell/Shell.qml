@@ -77,8 +77,8 @@ Singleton {
     function barModeFor(scr): string { return scr === primaryScreen ? "completa" : "sencilla"; }
     function barAutoHideOn(scr): bool { return scr === primaryScreen ? Settings.barAutoHide : (focusMode && Settings.get("focusHideBar", true)); }
     function barSmartOn(scr): bool { return !barAutoHideOn(scr) && (scr !== primaryScreen || Settings.barSmartHide); }
-    // Borde de la barra en cada pantalla: la principal, el de Ajustes (barPos); las demás, abajo (isla centrada,
-    // bar/Bar.qml). Acepta una ShellScreen o una QScreen (Window.window.screen): se busca por nombre.
+    // Borde de la barra en cada pantalla: la principal, el de Ajustes (barPos); las demás, abajo (con la forma de la
+    // principal y solo su parte izquierda: bar/BarH.qml). Acepta una ShellScreen o una QScreen (Window.window.screen): se busca por nombre.
     function barPosFor(scr): string {
         const s = Quickshell.screens.find(q => q.name === scr?.name), p = primaryScreen;
         return !s || !p || s === p ? Settings.barPos : "abajo";
