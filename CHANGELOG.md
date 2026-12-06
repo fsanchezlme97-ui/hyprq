@@ -1,5 +1,11 @@
 # Cambios de hyprQ
 
+## [0.61.1] — 2026-12-06
+
+### Arreglos
+- **El sonido ecualizado vuelve solo si PipeWire se reinicia** (al actualizar o si se cae): el filtro se reinicia
+  con él, y `hq-audio sonido` mira que el filtro esté de verdad en PipeWire, no solo que su proceso siga vivo.
+
 ## [0.61.0] — 2026-12-06
 
 ### Novedades

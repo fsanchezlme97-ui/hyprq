@@ -146,11 +146,12 @@ case "${1:-}" in
     fi
     mkdir -p "$STATE/audio"
     new="$(graph "$mono" "$prof")"
-    # Mismo filtro y en marcha: nada (al cambiar de puerto se llama a menudo y reiniciarlo corta el sonido un instante)
-    [ "$new" = "$(cat "$conf" 2>/dev/null)" ] && systemctl --user -q is-active hq-sonido && exit 0
+    # Mismo filtro y en PipeWire: nada (al cambiar de puerto se llama a menudo y reiniciarlo corta el sonido un
+    # instante). Se mira el nodo, no la unidad: si PipeWire se reinicia, el proceso sigue vivo pero desconectado.
+    [ "$new" = "$(cat "$conf" 2>/dev/null)" ] && pactl list short sinks 2>/dev/null | grep -qw hq_sonido && exit 0
     printf '%s\n' "$new" > "$conf"
     systemctl --user stop hq-sonido 2>/dev/null; systemctl --user reset-failed hq-sonido 2>/dev/null
     systemd-run --user -q --unit=hq-sonido --description="hyprQ: sonido mono/estéreo y ecualizado" \
-      -p Restart=on-failure pipewire -c "$conf" ;;
+      -p Restart=on-failure -p After=pipewire.service -p PartOf=pipewire.service pipewire -c "$conf" ;;   # se reinicia con PipeWire
   *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
