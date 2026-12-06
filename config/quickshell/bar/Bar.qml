@@ -9,7 +9,7 @@
 //                        (se esconde mientras haya una ventana no flotante en el espacio activo de su pantalla y no
 //                        reserva sitio; vuelve con el cursor en el borde)
 //   (otras pantallas)    sencilla: abajo (Shell.barPosFor) y con la forma de la principal, pero solo su parte izquierda
-//                        (Aplicaciones, espacios y consumo por programa); siempre en «retraer» (Shell.barModeFor)
+//                        (Aplicaciones, espacios y consumo por programa); se muestra como la principal (barBehavior)
 //   (Transparencia)      la barra es de vidrio esmerilado como la de macOS (Theme.glass = Theme.frost, el mismo de los
 //                        paneles y el dock); el contenido con los colores del tema (acento, onda, paleta)
 //   visualBell           parpadea al llegar un aviso (alerta visual en vez de sonido)

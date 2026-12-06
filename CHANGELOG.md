@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.63.3] — 2026-12-06
+
+### Cambios
+- **La barra de las otras pantallas se muestra igual que la principal**: sigue «Mostrar la barra» (Ajustes › Barra)
+  en vez de retraerse siempre, así que con «Siempre visible» se queda abajo con su sitio reservado y las ventanas no
+  la tapan.
+
 ## [0.63.2] — 2026-12-06
 
 ### Cambios

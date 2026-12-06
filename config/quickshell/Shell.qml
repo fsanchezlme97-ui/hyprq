@@ -64,10 +64,11 @@ Singleton {
     readonly property var primaryScreen: Quickshell.screens.find(s => s.name === Settings.get("primaryMonitor", ""))
         ?? Quickshell.screens.reduce((a, s) => !a || s.width * s.height > a.width * a.height ? s : a, null)
     // Barra de cada pantalla: la principal completa; las demás, sencilla (sus espacios y lo que gasta cada programa
-    // abierto en ellos), que siempre se retrae. El modo sin distracciones con «Ocultar la barra» esconde todas.
+    // abierto en ellos). Todas se muestran igual (Ajustes › Barra › Mostrar la barra: barBehavior); el modo sin
+    // distracciones con «Ocultar la barra» esconde todas.
     function barModeFor(scr): string { return scr === primaryScreen ? "completa" : "sencilla"; }
-    function barAutoHideOn(scr): bool { return scr === primaryScreen ? Settings.barAutoHide : (focusMode && Settings.get("focusHideBar", true)); }
-    function barSmartOn(scr): bool { return !barAutoHideOn(scr) && (scr !== primaryScreen || Settings.barSmartHide); }
+    function barAutoHideOn(scr): bool { return Settings.barAutoHide; }
+    function barSmartOn(scr): bool { return Settings.barSmartHide; }
     // Borde de la barra en cada pantalla: la principal, el de Ajustes (barPos); las demás, abajo (con la forma de la
     // principal y solo su parte izquierda: bar/BarH.qml). Acepta una ShellScreen o una QScreen (Window.window.screen): se busca por nombre.
     function barPosFor(scr): string {
