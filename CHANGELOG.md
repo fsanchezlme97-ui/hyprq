@@ -1,5 +1,12 @@
 # Cambios de hyprQ
 
+## [0.58.1] — 2026-12-06
+
+### Arreglos
+- **El fondo animado ya no se queda en negro** al volver una pantalla (un televisor que se apaga y se enciende)
+  mientras el fondo está en pausa por una ventana maximizada o a pantalla completa: el reproductor nuevo se paraba
+  antes de pintar su primer fotograma y seguía negro hasta cambiar de espacio.
+
 ## [0.58.0] — 2026-12-06
 
 ### Novedades
