@@ -332,7 +332,7 @@ ColumnLayout {
                 label: "Calcular la salida y la puesta del sol"
                 sub: !sunBox.used ? "" : !Sun.auto ? "a mano: elige las horas abajo"
                     : Sun.computed ? "Hoy en " + Sun.where + ": amanece a las " + Sun.sunrise + " y anochece a las " + Sun.sunset
-                    : "Sin ubicación todavía · pon tu ciudad en Escritorio o permite la ubicación por IP en Privacidad"
+                    : "Sin ubicación todavía · pon tu ciudad en Barra › Widgets o permite la ubicación por IP en Privacidad"
                 key: "sunAuto"; def: true
             }
             RowLayout {

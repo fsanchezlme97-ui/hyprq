@@ -149,38 +149,6 @@ ColumnLayout {
     }
     Section {
         Layout.fillWidth: true
-        title: "Módulos"
-        // Todos los módulos: los fijos, los widgets (y los propios) de barModules, y la bandeja, las memorias USB y las
-        // descargas, que tienen su propia clave
-        Flow {
-            Layout.fillWidth: true
-            spacing: 8
-            Repeater {
-                model: Object.keys(Settings.barCoreNames).map(k => [k, Settings.barCoreNames[k]])
-                    .concat(Settings.barWidgetIds.map(k => [k, Settings.barWidgetNames[k]]))
-                    .concat(Settings.barCustomList.map(c => ["propio:" + c.id, c.name || "Widget propio"]))
-                Chip {
-                    required property var modelData
-                    readonly property var list: Settings.barModuleList
-                    text: modelData[1]
-                    on: list.includes(modelData[0])
-                    onClicked: Settings.set("barModules", on ? list.filter(x => x !== modelData[0]) : list.concat([modelData[0]]))
-                }
-            }
-            Repeater {
-                model: [["barTray", "Bandeja del sistema"], ["devicesBarIcon", "Memorias USB"], ["downloadsBarIcon", "Descargas"]]
-                Chip {
-                    required property var modelData
-                    text: modelData[1]
-                    on: Settings.get(modelData[0], true) !== false
-                    onClicked: Settings.set(modelData[0], !on)
-                }
-            }
-        }
-        LinkRow { label: "Clima, sistema, pomodoro, asistente y demás widgets"; section: "barwidgets"; sectionLabel: "Widgets de la barra"; target: "Distribución" }
-    }
-    Section {
-        Layout.fillWidth: true
         title: "Comportamiento"
         LabeledRow {
             label: "Mostrar la barra"; labelWidth: 120

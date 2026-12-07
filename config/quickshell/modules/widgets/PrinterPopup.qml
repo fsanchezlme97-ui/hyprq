@@ -52,8 +52,8 @@ ChipPopup {
                 visible: !Printer.configured
                 Layout.fillWidth: true
                 spacing: 8
-                Txt { Layout.fillWidth: true; text: "Pon la dirección de tu impresora (Moonraker/Klipper u OctoPrint) en Ajustes › Escritorio."; muted: true; wrapMode: Text.WordWrap; elide: Text.ElideNone }
-                WBtn { text: "Abrir Ajustes"; icon: "settings"; onClicked: Shell.open("ajustesapp", "escritorio#Impresora 3D") }
+                Txt { Layout.fillWidth: true; text: "Pon la dirección de tu impresora (Moonraker/Klipper u OctoPrint) en Ajustes › Barra › Widgets."; muted: true; wrapMode: Text.WordWrap; elide: Text.ElideNone }
+                WBtn { text: "Abrir Ajustes"; icon: "settings"; onClicked: Shell.open("ajustesapp", "barwidgets#Impresora 3D") }
             }
             Txt {
                 visible: Printer.configured && !Printer.online

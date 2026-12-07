@@ -68,7 +68,7 @@ Capturas reales a 1920×1080 de una sesión de hyprQ 0.9.64 con la configuració
 | ![Ajustes › Apariencia](docs/capturas/ajustes-apariencia.webp) | ![Ajustes › Aplicaciones](docs/capturas/ajustes-aplicaciones.webp) |
 | **Ajustes › Apariencia** · estilo Math, temas en pares oscuro y claro (aquí Oxocarbon) y acento | **Ajustes › Aplicaciones** · centro de aplicaciones por categorías y origen |
 | ![Ajustes › Barra](docs/capturas/ajustes-barra.webp) | ![Ajustes › Sistema y recuperación](docs/capturas/ajustes-sistema.webp) |
-| **Ajustes › Barra** · posición, forma, tamaño y módulos visibles | **Ajustes › Sistema** · puntos de restauración, diagnóstico, actualizaciones y modo seguro |
+| **Ajustes › Barra** · posición, forma, tamaño y comportamiento | **Ajustes › Sistema** · puntos de restauración, diagnóstico, actualizaciones y modo seguro |
 | ![Ajustes › Widgets de la barra](docs/capturas/ajustes-widgets-barra.webp) | ![Ajustes › Plugins de Omarchy](docs/capturas/ajustes-plugins-omarchy.webp) |
 | **Ajustes › Widgets de la barra** · arrastra cada widget entre islas, separadores y widgets propios | **Ajustes › Plugins de Omarchy** · widgets, paneles y temas de Omarchy |
 

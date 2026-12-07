@@ -245,7 +245,7 @@ ChipPopup {
                     icon: "external"
                     onClicked: { if (mon) mon.execute(); else Quickshell.execDetached(["kitty", "-e", "btop"]); Shell.close(); }
                 }
-                WBtn { text: "Ajustes de la barra"; icon: "settings"; onClicked: Shell.open("ajustesapp", "barra#Sistema") }
+                WBtn { text: "Ajustes de la barra"; icon: "settings"; onClicked: Shell.open("ajustesapp", "barwidgets#Sistema") }
             }
         }
     }

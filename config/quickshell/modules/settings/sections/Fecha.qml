@@ -176,7 +176,7 @@ RowLayout {
                     onPicked: k => Settings.set("weekStart", k)
                 }
             }
-            LinkRow { label: "Calendarios .ics y alarmas"; section: "agenda"; sectionLabel: "Enfoque › Agenda"; target: "Calendarios (.ics)" }
+            LinkRow { label: "Calendarios .ics y alarmas"; section: "agenda"; sectionLabel: "Enfoque y búsqueda › Agenda"; target: "Calendarios (.ics)" }
         }
         // Relojes del mundo (services/WorldClock.qml: worldClocks [[nombre, zona], …]); se ven en la agenda y
         // al pasar el cursor por la hora de la barra. Búsqueda por ciudad, país (en español) o zona, sin tildes.

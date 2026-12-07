@@ -112,7 +112,7 @@ Singleton {
     readonly property int winGap: gapsOutPx + winBorder
     // Distancia del borde de la pantalla a la que se abren los paneles en el lado de la barra (margen + barra + hueco)
     readonly property real barEdge: barReserves ? barOffset + barThickness + winGap : winGap
-    // Módulos visibles de la barra (Ajustes › Barra › Módulos visibles). Es un conjunto: el orden lo fija la barra
+    // Módulos visibles de la barra (Ajustes › Barra › Widgets). Es un conjunto: el orden lo fija la barra
     // (BarH/BarV: espacios y título · onda · información · utilidades · bandeja · estado y hora)
     readonly property var barModuleList: {
         const v = get("barModules", null);
@@ -123,7 +123,7 @@ Singleton {
     // barOrder = { izquierda: [ids], derecha: [ids] } guarda en qué isla va cada uno y su orden; los que no
     // aparecen (nuevos o sin tocar) van a la derecha en este orden. Encendido o apagado sigue en barModules.
     readonly property var barWidgetIds: ["clima", "recursos", "impresora", "bongo", "pomodoro", "cafeina", "portapapeles", "atajos", "ia", "ajustes"]
-    // Nombres de los módulos de la barra (Ajustes › Barra › Módulos y Widgets de la barra)
+    // Nombres de los módulos de la barra (Ajustes › Widgets de la barra)
     readonly property var barCoreNames: ({ espacios: "Espacios", titulo: "Ventanas del espacio", musica: "Onda de audio", red: "Red",
         bateria: "Batería", notificaciones: "Notificaciones", reloj: "Reloj" })
     readonly property var barWidgetNames: ({ clima: "Clima", recursos: "Sistema", impresora: "Impresora 3D", bongo: "Gato bongo",

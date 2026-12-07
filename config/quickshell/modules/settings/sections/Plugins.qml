@@ -189,7 +189,7 @@ ColumnLayout {
             const g = gestureKeys[opt("hyprexpo", "gesture", "")];
             if (g) {
                 const a = Settings.get(g[0], g[1]);
-                if (a && a !== "ninguna") h.push(["Ese gesto ya abre «" + (gestureNames[a] ?? a) + "» (Ajustes › Escritorio y gestos): no se asignará a HyprExpo hasta que lo pongas en «Nada» allí.", true]);
+                if (a && a !== "ninguna") h.push(["Ese gesto ya abre «" + (gestureNames[a] ?? a) + "» (Ajustes › Ratón y panel táctil): no se asignará a HyprExpo hasta que lo pongas en «Nada» allí.", true]);
             }
         }
         if (p.id === "hyprglass") h.push(["Se suma al desenfoque del estilo «Cristal» del shell: con ventanas opacas apenas se nota.", false]);

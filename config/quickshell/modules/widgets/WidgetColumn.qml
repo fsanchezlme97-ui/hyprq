@@ -211,7 +211,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
                 Txt { text: "Configura tu impresora en Ajustes"; muted: true; size: 12 }
-                WBtn { text: "Abrir Ajustes"; icon: "settings"; onClicked: Shell.open("ajustesapp", "escritorio#Impresora 3D") }
+                WBtn { text: "Abrir Ajustes"; icon: "settings"; onClicked: Shell.open("ajustesapp", "barwidgets#Impresora 3D") }
             }
             // Sin conexión
             Txt {

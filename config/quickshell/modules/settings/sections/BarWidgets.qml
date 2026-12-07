@@ -248,6 +248,25 @@ ColumnLayout {
         }
     }
 
+    // Elementos fijos: ni se mueven ni tienen opciones aquí (la onda de audio se enciende en Ajustes › Barra)
+    Section {
+        Layout.fillWidth: true
+        title: "Elementos fijos"
+        Flow {
+            Layout.fillWidth: true
+            spacing: 8
+            Repeater {
+                model: Object.keys(Settings.barCoreNames).filter(k => k !== "musica")
+                Chip {
+                    required property string modelData
+                    text: Settings.barCoreNames[modelData]
+                    on: Settings.barHas(modelData)
+                    onClicked: root.setOn(modelData, !on)
+                }
+            }
+        }
+    }
+
     // ---------- Catálogo ----------
     Section {
         Layout.fillWidth: true
@@ -281,7 +300,6 @@ ColumnLayout {
                     label: "Ciudad"; labelWidth: 140
                     hint: Weather.cityErr || "vacío = por IP"
                     Layout.leftMargin: 16
-                    opacity: card.on ? 1 : 0.45
                     Field { Layout.preferredWidth: 220; h: 30; icon: ""; placeholder: "Lima"; text: Settings.get("weatherCity", ""); input.onEditingFinished: Weather.setCity(text) }
                 }
                 LabeledRow {
@@ -324,7 +342,6 @@ ColumnLayout {
                     label: "Dirección"; labelWidth: 140
                     hint: "Moonraker / OctoPrint"
                     Layout.leftMargin: 16
-                    opacity: card.on ? 1 : 0.45
                     Field { Layout.preferredWidth: 220; h: 30; icon: ""; placeholder: "http://impresora.local"; text: Settings.get("printerUrl", ""); input.onEditingFinished: Settings.set("printerUrl", text.trim()) }
                 }
             }

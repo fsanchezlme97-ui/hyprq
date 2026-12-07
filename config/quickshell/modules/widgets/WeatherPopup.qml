@@ -213,7 +213,7 @@ ChipPopup {
                     muted: true; size: 11.5
                 }
                 WBtn { Layout.fillWidth: false; icon: "refresh"; onClicked: Weather.refresh() }
-                WBtn { Layout.fillWidth: false; text: "Cambiar ciudad"; onClicked: Shell.open("ajustesapp", "escritorio#Ciudad del clima") }
+                WBtn { Layout.fillWidth: false; text: "Cambiar ciudad"; onClicked: Shell.open("ajustesapp", "barwidgets#Ciudad") }
             }
         }
     }

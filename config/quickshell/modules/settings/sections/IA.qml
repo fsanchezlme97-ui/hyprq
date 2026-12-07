@@ -14,7 +14,7 @@ import "../ui"
 ColumnLayout {
     id: root
     spacing: 12
-    AiTabs { current: "iaproveedor" }   // Inicio | Proveedor y permisos | Privacidad | Recetas | Dictado | Panel
+    AiTabs { current: "iaproveedor" }   // Inicio | Proveedor y permisos | Privacidad | Recetas | Integraciones
     readonly property string prov: Settings.get("aiProvider", "claude-code")
     property var ollamaModels: []
     property var geminiModels: []

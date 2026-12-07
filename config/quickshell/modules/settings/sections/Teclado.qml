@@ -151,7 +151,7 @@ RowLayout {
             }
             SwRow { label: "Bloq Num al iniciar"; tech: "input:numlock_by_default"; key: "numlock"; def: true }
             SwRow { label: "Bloq Mayús como Escape"; tech: "input:kb_options = caps:escape"; key: "capsEscape"; def: false }
-            LinkRow { label: "Historial del portapapeles"; section: "portapapeles"; sectionLabel: "Enfoque › Portapapeles"; target: "Guardar hasta" }
+            LinkRow { label: "Historial del portapapeles"; section: "portapapeles"; sectionLabel: "Enfoque y búsqueda › Portapapeles"; target: "Guardar hasta" }
         }
     }
 

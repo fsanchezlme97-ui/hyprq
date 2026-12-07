@@ -357,124 +357,61 @@ ColumnLayout {
             text: "Volver el escritorio a su sitio inicial"
             onClicked: Settings.reset(["deskLayout", "deskWidgetsAt", "deskScale"])
         }
-        LinkRow { label: "Widgets (clima, sistema, impresora)"; section: "barra"; sectionLabel: "Barra"; target: "Clima"; value: "ventanas desde la barra · Super + G" }
+        LinkRow { label: "Ciudad del clima, impresora 3D y demás widgets"; section: "barwidgets"; sectionLabel: "Widgets de la barra"; target: "Clima" }
         LabeledRow {
             label: "Carpeta de la galería"
             labelWidth: 150
             hint: "vacío = tus fondos"
             Field { Layout.preferredWidth: 260; h: 32; icon: ""; placeholder: "~/Imágenes"; text: Settings.get("galleryDir", ""); input.onEditingFinished: Settings.set("galleryDir", text.trim()) }
         }
-        LabeledRow {
-            label: "Ciudad del clima"
-            labelWidth: 150
-            hint: Weather.cityErr || "vacío = por IP"
-            Field { Layout.preferredWidth: 260; h: 32; icon: ""; placeholder: "Lima"; text: Settings.get("weatherCity", ""); input.onEditingFinished: Weather.setCity(text) }
-        }
-        LabeledRow {
-            label: "Impresora 3D"
-            labelWidth: 150
-            hint: "Moonraker / OctoPrint"
-            Field { Layout.preferredWidth: 260; h: 32; icon: ""; placeholder: "http://impresora.local"; text: Settings.get("printerUrl", ""); input.onEditingFinished: Settings.set("printerUrl", text.trim()) }
-        }
     }
     SectionLabel { text: "Ratón y touchpad"; Layout.topMargin: 8 }
-    RowLayout {
+    Section {
         Layout.fillWidth: true
-        spacing: 12
-        Section {
+        title: "Esquinas calientes"
+        Rectangle {
             Layout.fillWidth: true
-            Layout.preferredWidth: 1
-            Layout.alignment: Qt.AlignTop
-            title: "Esquinas calientes"
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: 210
-                radius: Theme.r(8)
-                color: Theme.bg
-                border.width: 1
-                border.color: Theme.ov
-                Txt { anchors.centerIn: parent; muted: true; size: 11.5; horizontalAlignment: Text.AlignHCenter; text: "Lleva el cursor a una esquina\npara lanzar su acción" }
-                Repeater {
-                    model: ["tl", "tr", "bl", "br"]
-                    Rectangle {
-                        id: cc
-                        required property string modelData
-                        readonly property string act: root.corners[modelData] ?? "ninguna"
-                        width: 170; height: 52
-                        radius: Theme.r(6)
-                        x: modelData[1] === "l" ? 10 : parent.width - width - 10
-                        y: modelData[0] === "t" ? 10 : parent.height - height - 10
-                        color: act !== "ninguna" ? Theme.selBg : Theme.s4
-                        border.width: 1; border.color: Theme.ov
-                        ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 8; spacing: 0
-                            Txt { text: ({ tl: "↖ Arriba izquierda", tr: "↗ Arriba derecha", bl: "↙ Abajo izquierda", br: "↘ Abajo derecha" })[cc.modelData]; size: 10.5; muted: true }
-                            Dropdown {
-                                Layout.fillWidth: true
-                                flat: true; h: 22
-                                model: root.actions
-                                current: cc.act
-                                popupWidth: 200
-                                onPicked: k => root.setCorner(cc.modelData, k)
-                            }
-                        }
-                    }
-                }
-            }
-            LabeledRow {
-                label: "Tiempo de espera"; labelWidth: 110
-                Seg {
-                    model: [[1, "Al instante"], [150, "150 ms"], [300, "300 ms"], [500, "500 ms"]]
-                    current: Settings.get("hotCornerDelay", 150)
-                    onPicked: k => Settings.set("hotCornerDelay", k)
-                }
-            }
-        }
-        Section {
-            Layout.fillWidth: true
-            Layout.preferredWidth: 1
-            Layout.alignment: Qt.AlignTop
-            title: "Gestos del touchpad"
+            implicitHeight: 210
+            radius: Theme.r(8)
+            color: Theme.bg
+            border.width: 1
+            border.color: Theme.ov
+            Txt { anchors.centerIn: parent; muted: true; size: 11.5; horizontalAlignment: Text.AlignHCenter; text: "Lleva el cursor a una esquina\npara lanzar su acción" }
             Repeater {
-                model: [
-                    { key: "gesture3h", fingers: "3 dedos", dir: "← →", fixed: "Cambiar de espacio" },
-                    { key: "gesture3Up", fingers: "3 dedos", dir: "↑", def: "vista" },
-                    { key: "gesture3Down", fingers: "3 dedos", dir: "↓", def: "escritorio" },
-                    { key: "gesture4Up", fingers: "4 dedos", dir: "↑", def: "spotlight" },
-                    { key: "gesture4Down", fingers: "4 dedos", dir: "↓", def: "ninguna" }
-                ]
-                Item {
-                    id: g
-                    required property var modelData
-                    required property int index
-                    Layout.fillWidth: true
-                    implicitHeight: 40
-                    Rectangle { visible: g.index > 0; width: parent.width; height: 1; color: Theme.ov }
-                    RowLayout {
-                        anchors.fill: parent
-                        spacing: 12
-                        Rectangle { implicitWidth: 64; implicitHeight: 24; radius: 12; color: Theme.s4; Txt { anchors.centerIn: parent; text: g.modelData.fingers; size: 11.5; weight: Font.DemiBold } }
-                        Txt { Layout.preferredWidth: 44; text: g.modelData.dir; size: 15; horizontalAlignment: Text.AlignHCenter }
-                        Item { Layout.fillWidth: true }
-                        Txt { visible: !!g.modelData.fixed; text: g.modelData.fixed ?? ""; weight: Font.Medium }
+                model: ["tl", "tr", "bl", "br"]
+                Rectangle {
+                    id: cc
+                    required property string modelData
+                    readonly property string act: root.corners[modelData] ?? "ninguna"
+                    width: 170; height: 52
+                    radius: Theme.r(6)
+                    x: modelData[1] === "l" ? 10 : parent.width - width - 10
+                    y: modelData[0] === "t" ? 10 : parent.height - height - 10
+                    color: act !== "ninguna" ? Theme.selBg : Theme.s4
+                    border.width: 1; border.color: Theme.ov
+                    ColumnLayout {
+                        anchors.fill: parent; anchors.margins: 8; spacing: 0
+                        Txt { text: ({ tl: "↖ Arriba izquierda", tr: "↗ Arriba derecha", bl: "↙ Abajo izquierda", br: "↘ Abajo derecha" })[cc.modelData]; size: 10.5; muted: true }
                         Dropdown {
-                            visible: !g.modelData.fixed
-                            flat: true
-                            Layout.preferredWidth: 190
+                            Layout.fillWidth: true
+                            flat: true; h: 22
                             model: root.actions
-                            current: Settings.get(g.modelData.key, g.modelData.def)
-                            onPicked: k => Settings.set(g.modelData.key, k)
+                            current: cc.act
+                            popupWidth: 200
+                            onPicked: k => root.setCorner(cc.modelData, k)
                         }
                     }
                 }
             }
-            SwRow { label: "Inercia al cambiar de espacio"; sub: "un deslizamiento rápido cambia de espacio aunque sea corto"; key: "gestureInertia"; def: true }
-            RowLayout {
-                Layout.topMargin: 4
-                spacing: 4
-                Txt { text: "Tocar para clic y velocidad:"; muted: true; size: 11.5 }
-                Button { kind: "link"; text: "Ratón y panel táctil"; onClicked: Shell.open("ajustesapp", "raton") }
+        }
+        LabeledRow {
+            label: "Tiempo de espera"; labelWidth: 110
+            Seg {
+                model: [[1, "Al instante"], [150, "150 ms"], [300, "300 ms"], [500, "500 ms"]]
+                current: Settings.get("hotCornerDelay", 150)
+                onPicked: k => Settings.set("hotCornerDelay", k)
             }
         }
+        LinkRow { label: "Gestos del touchpad"; section: "raton"; sectionLabel: "Ratón y panel táctil"; target: "Inercia al cambiar de espacio" }
     }
 }

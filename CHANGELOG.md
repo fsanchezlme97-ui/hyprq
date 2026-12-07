@@ -1,5 +1,16 @@
 # Cambios de hyprQ
 
+## [0.64.4] — 2026-12-07
+
+### Ajustes más ordenados
+- **Barra**: la lista «Módulos» desaparece; Espacios, Ventanas del espacio, Red, Batería, Notificaciones y Reloj se
+  encienden en la pestaña Widgets («Elementos fijos»). La onda de audio y la bandeja siguen en Barra; los iconos de
+  memorias USB y descargas, en Almacenamiento.
+- **Sin repetidos**: los gestos del touchpad quedan en Ratón y panel táctil; la ciudad del clima y la impresora 3D, en
+  Widgets de la barra (los botones de sus paneles ya abren ahí).
+- «Enfoque» pasa a llamarse **«Enfoque y búsqueda»** (Spotlight, portapapeles y agenda).
+- **Panel lateral y PiP** y **Dictado** salen de las pestañas del asistente y tienen entrada propia en la lista.
+
 ## [0.64.3] — 2026-12-07
 
 ### Correcciones en Ajustes

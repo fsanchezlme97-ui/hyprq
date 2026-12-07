@@ -1,4 +1,4 @@
-// Gato bongo en la barra (módulo «bongo» de barModules, Ajustes › Barra): un gatito sobre la mesa que golpea con
+// Gato bongo en la barra (módulo «bongo» de barModules, Ajustes › Widgets de la barra): un gatito sobre la mesa que golpea con
 // la pata izquierda o derecha cada vez que pulsas una tecla (services/Bongo.qml · scripts/hq-bongo, que solo dice
 // la mano, nunca la tecla). Dibujo calcado del Bongo Cat de VS Code (kitgore/BongoCat, MIT) en bongo.js.
 //   clic: dormirlo / despertarlo (deja de escuchar el teclado) · la ayuda dice el ritmo (teclas por minuto)

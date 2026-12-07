@@ -2,7 +2,7 @@
 
 ## Ajustes (`modules/settings/`)
 Ventana flotante «Ajustes» (1280×800) con 17 secciones: Apariencia, Fondos, Barra, Widgets de la barra, Escritorio y gestos,
-Enfoque y pomodoro, Asistente de IA, Panel lateral y PiP, Plugins, Pantallas, Teclado y atajos,
+Enfoque y búsqueda, Asistente de IA, Panel lateral y PiP, Plugins, Pantallas, Teclado y atajos,
 Red, Sonido, Energía, Sistema y recuperación, Accesibilidad y Acerca del sistema.
 
 - Abrir: vista `ajustesapp` (`hl.dsp.global("hf:ajustesapp")`, `Shell.open("ajustesapp", "<sección>")`) o
