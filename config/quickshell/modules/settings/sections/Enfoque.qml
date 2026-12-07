@@ -58,10 +58,10 @@ ColumnLayout {
             headerRight: Kbd { text: "Super + Ctrl + Z" }
             SwRow { label: "Ocultar la barra"; sub: "vuelve al pasar el cursor por el borde"; key: "focusHideBar"; def: true }
             SwRow { label: "Oscurecer las otras pantallas"; sub: "con varias pantallas, solo queda clara la que usas"; key: "focusDimOthers"; def: true }
-            SwRow { label: "Sin gaps ni bordes"; sub: "gaps_in = 0 · border_size = 0"; mono: true; key: "focusNoGaps"; def: true }
+            SwRow { label: "Sin gaps ni bordes"; tech: "gaps_in = 0 · border_size = 0"; key: "focusNoGaps"; def: true }
             SwRow { label: "Silenciar notificaciones"; sub: "no molestar mientras dure el foco"; key: "focusMuteNotifs"; def: true }
             SwRow { label: "Iniciar descansos automáticamente"; sub: "y el siguiente bloque de foco"; key: "focusAutoBreak" }
-            SwRow { label: "Sonido al terminar cada bloque"; sub: "canberra-gtk-play · complete"; key: "focusSound"; def: true }
+            SwRow { label: "Sonido al terminar cada bloque"; tech: "canberra-gtk-play · complete"; key: "focusSound"; def: true }
         }
     }
     // Las apps de productividad tienen su ventana: Ajustes solo las abre (aquí no se gestionan tareas ni alarmas)

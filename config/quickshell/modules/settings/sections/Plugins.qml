@@ -243,7 +243,8 @@ ColumnLayout {
         }
         SwRow {
             label: "Cargar al iniciar"
-            sub: "hyprpm reload -n al iniciar sesión: carga los plugins activados y avisa si alguno falla"
+            sub: "carga los plugins activados al iniciar sesión y avisa si alguno falla"
+            tech: "hyprpm reload -n"
             key: "pluginsAutoload"; def: true
         }
     }

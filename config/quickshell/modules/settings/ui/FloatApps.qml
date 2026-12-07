@@ -177,7 +177,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.maximumWidth: 380
             h: 32
-            placeholder: "Buscar una app instalada o escribir su clase de ventana…"
+            placeholder: "Buscar app o clase de ventana…"
             onTextChanged: root.query = text
             onAccepted: {
                 const c = root.candidates[0];

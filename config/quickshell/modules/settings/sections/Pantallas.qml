@@ -220,7 +220,7 @@ ColumnLayout {
                 Layout.fillWidth: true; muted: true; size: 11.5; wrapMode: Text.WordWrap; elide: Text.ElideNone
                 text: "VRR (FreeSync, G-Sync): menos tirones en juegos. Si el escritorio parpadea con «Siempre», usa «Pantalla completa» o «Juegos y vídeo». Hace falta una pantalla compatible."
             }
-            SwRow { label: "HDR"; sub: "cm = hdr · bitdepth = 10 (experimental)"; mono: true; checked: !!root.mcfg.hdr; onToggled: v => root.setMon({ hdr: v }, "HDR") }   // puede dejar la pantalla en negro: con vuelta atrás
+            SwRow { label: "HDR"; sub: "experimental"; tech: "cm = hdr · bitdepth = 10"; checked: !!root.mcfg.hdr; onToggled: v => root.setMon({ hdr: v }, "HDR") }   // puede dejar la pantalla en negro: con vuelta atrás
             SwRow {
                 label: "Duplicar pantalla"; sub: root.mons.length > 1 ? "muestra lo mismo que " + (root.mons.find(m => m.name !== root.sel?.name)?.name ?? "") : "conecta otra pantalla"
                 enabled: root.mons.length > 1

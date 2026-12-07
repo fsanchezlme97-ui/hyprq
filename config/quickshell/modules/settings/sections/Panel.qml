@@ -14,7 +14,7 @@ ColumnLayout {
     spacing: 12
     AiTabs { current: "panel" }   // Asistente | Privacidad | Dictado | Panel (una sola entrada en la lista)
     readonly property var apps: Settings.get("sidePanelApps", ["ia"])
-    readonly property var catalog: [["ia", "", "Asistente de IA", "hq-ai", ""]]
+    readonly property var catalog: [["ia", "", "Asistente de IA", "", ""]]
     function toggleTab(k, v) { Settings.set("sidePanelApps", v ? apps.concat([k]) : apps.filter(x => x !== k)); }
     readonly property string corner: Settings.get("pipCorner", "sup-der")
     readonly property var sizes: ({ minimo: [192, 108], pequeno: [256, 144], mediano: [320, 180], grande: [400, 225] })
@@ -69,7 +69,7 @@ ColumnLayout {
             }
             SwRow {
                 label: "Fijar el panel"
-                sub: "parte del mosaico: ocupa el ancho elegido arriba y las demás ventanas se reparten el resto; sigue abierto en todos los espacios (pantalla principal)"
+                sub: "ocupa su sitio en el mosaico y sigue abierto en todos los espacios (pantalla principal)"
                 key: "sidePanelPinned"
                 onToggled: v => { if (v) Shell.sideHidden = false; }
             }
@@ -135,13 +135,9 @@ ColumnLayout {
                     onPicked: k => Settings.set("pipScreen", k)
                 }
             }
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 16
-                LabeledRow { Layout.preferredWidth: 1; label: "Margen"; labelWidth: 56; Pills { model: [[4, "4 px"], [12, "12 px"], [24, "24 px"], [48, "48 px"]]; current: root.margin; onPicked: v => Settings.set("pipMargin", v) } }
-                LabeledRow { Layout.preferredWidth: 1; label: "Opacidad"; labelWidth: 60; Pills { model: [[1, "100 %"], [0.85, "85 %"], [0.7, "70 %"]]; current: Settings.get("pipOpacity", 1); onPicked: v => Settings.set("pipOpacity", v) } }
-            }
-            SwRow { label: "Visible en todos los espacios"; sub: "pin = true"; mono: true; key: "pipAllWs"; def: true }
+            LabeledRow { label: "Margen"; labelWidth: 70; Pills { model: [[4, "4 px"], [12, "12 px"], [24, "24 px"], [48, "48 px"]]; current: root.margin; onPicked: v => Settings.set("pipMargin", v) } }
+            LabeledRow { label: "Opacidad"; labelWidth: 70; Pills { model: [[1, "100 %"], [0.85, "85 %"], [0.7, "70 %"]]; current: Settings.get("pipOpacity", 1); onPicked: v => Settings.set("pipOpacity", v) } }
+            SwRow { label: "Visible en todos los espacios"; tech: "pin = true"; key: "pipAllWs"; def: true }
             SwRow { label: "Controles solo al pasar el cursor"; key: "pipHoverControls"; def: true }
             SwRow { label: "Transparente si el cursor se acerca"; sub: "para ver lo que hay debajo"; key: "pipFadeNear"; def: false }
             SwRow { label: "Videollamadas (Meet, Teams…)"; sub: "su ventana flotante: cerrar sin colgar y volver a la llamada"; key: "pipCalls"; def: true }

@@ -67,10 +67,14 @@ ColumnLayout {
                         onAccepted: if (text.trim()) { root.openCenter("q:" + text.trim()); text = ""; }
                     }
                     Button { h: 36; kind: "primary"; text: "Abrir el centro"; onClicked: root.openCenter(q.text.trim() ? "q:" + q.text.trim() : "") }
+                    Item { Layout.fillWidth: true }
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 8
                     Button { h: 36; text: "Ver las instaladas"; onClicked: root.openCenter("cat:instaladas") }
                     Button { h: 36; text: "Apps de hyprQ"; onClicked: root.openCenter("cat:hyprq") }
                     Button { h: 36; text: "Volver a ver la bienvenida"; onClicked: Shell.open("bienvenida") }
-                    Item { Layout.fillWidth: true }
                 }
                 Txt { Layout.fillWidth: true; Layout.topMargin: 2; text: "También con Super + Shift + I o escribiendo «instalar» en Spotlight"; muted: true; size: 11.5; wrapMode: Text.WordWrap }
             }

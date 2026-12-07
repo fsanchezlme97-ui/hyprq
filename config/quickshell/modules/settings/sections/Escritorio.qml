@@ -93,11 +93,11 @@ ColumnLayout {
             muted: true; size: 11.5; wrapMode: Text.WordWrap; elide: Text.ElideNone
         }
         SwRow {
-            label: "Enfocar al pasar el cursor"; mono: true; key: "focusOnHover"; def: true
-            sub: root.winMode === "flotante" ? "en el modo clásico se enfoca con clic, como en un escritorio de siempre (input:follow_mouse = 2)"
-                                            : "input:follow_mouse = " + (Settings.get("focusOnHover", true) ? 1 : 0)
+            label: "Enfocar al pasar el cursor"; key: "focusOnHover"; def: true
+            sub: root.winMode === "flotante" ? "en el modo clásico se enfoca con clic, como en un escritorio de siempre" : ""
+            tech: "input:follow_mouse = " + (root.winMode === "flotante" ? 2 : Settings.get("focusOnHover", true) ? 1 : 0)
         }
-        SwRow { label: "Imán al arrastrar (bordes y otras ventanas)"; sub: "general:snap:enabled · ventanas flotantes"; mono: true; key: "snapEdges"; def: true }
+        SwRow { label: "Imán al arrastrar (bordes y otras ventanas)"; sub: "ventanas flotantes"; tech: "general:snap:enabled"; key: "snapEdges"; def: true }
     }
     Section {
         Layout.fillWidth: true
@@ -121,7 +121,7 @@ ColumnLayout {
                 onPicked: k => Settings.set("scrollFocusFit", k)
             }
         }
-        SwRow { label: "Una sola columna ocupa toda la pantalla"; sub: "scrolling:fullscreen_on_one_column"; mono: true; key: "scrollOneFull"; def: true }
+        SwRow { label: "Una sola columna ocupa toda la pantalla"; tech: "scrolling:fullscreen_on_one_column"; key: "scrollOneFull"; def: true }
         Txt {
             Layout.fillWidth: true
             muted: true; size: 11.5; wrapMode: Text.WordWrap; elide: Text.ElideNone
@@ -454,7 +454,7 @@ ColumnLayout {
                         anchors.fill: parent
                         spacing: 12
                         Rectangle { implicitWidth: 64; implicitHeight: 24; radius: 12; color: Theme.s4; Txt { anchors.centerIn: parent; text: g.modelData.fingers; size: 11.5; weight: Font.DemiBold } }
-                        Txt { Layout.preferredWidth: 34; text: g.modelData.dir; size: 15; horizontalAlignment: Text.AlignHCenter }
+                        Txt { Layout.preferredWidth: 44; text: g.modelData.dir; size: 15; horizontalAlignment: Text.AlignHCenter }
                         Item { Layout.fillWidth: true }
                         Txt { visible: !!g.modelData.fixed; text: g.modelData.fixed ?? ""; weight: Font.Medium }
                         Dropdown {

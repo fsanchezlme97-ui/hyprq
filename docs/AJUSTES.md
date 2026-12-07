@@ -280,7 +280,7 @@ IPC: `notifs dndPreset 1h|noche|manana|siempre|off`, `notifs dndFor <min>`, `not
 
 Apps que han avisado: `~/.local/state/hyprq/notify-apps.json` (`{clave: {name, entry, icon, last, count}}`); «Olvidar» la quita.
 
-## Apps predeterminadas e inicio (`sections/Predeterminadas.qml` + `scripts/hq-defaults`)
+## Predeterminadas e inicio (`sections/Predeterminadas.qml` + `scripts/hq-defaults`)
 
 Sistema y recuperación ya no tiene apps predeterminadas: enlaza a esta sección.
 

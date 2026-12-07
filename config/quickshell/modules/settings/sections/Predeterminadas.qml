@@ -1,4 +1,4 @@
-// Ajustes › Apps predeterminadas e inicio — con qué app se abre cada tipo de archivo (xdg-mime / xdg-settings,
+// Ajustes › Predeterminadas e inicio — con qué app se abre cada tipo de archivo (xdg-mime / xdg-settings,
 // vía scripts/hq-defaults), la terminal (ajuste "terminal") y las apps que arrancan al iniciar sesión
 // (~/.config/autostart + /etc/xdg/autostart; las del sistema se desactivan con una copia Hidden=true).
 import QtQuick

@@ -259,6 +259,7 @@ ColumnLayout {
     Section {
         Layout.fillWidth: true
         title: "Desde la terminal"
+        visible: Settings.get("settingsTech", false) === true   // sin los comandos quedaba una tarjeta vacía
         Mono { tech: true; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "hq-plugin add <url|carpeta> · list · enable <id> · disable <id> · remove <id>\nhf-plugin summon <id> [payload]   (= omarchy-shell shell summon)\nqs -p " + Paths.root.replace(Paths.home, "~") + "/config/quickshell ipc call shell open omarchy:<id>\nhf-plugin theme <colors.toml|carpeta|url> [--apply]" }
     }
 }

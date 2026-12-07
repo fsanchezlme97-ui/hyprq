@@ -1,5 +1,17 @@
 # Cambios de hyprQ
 
+## [0.64.3] — 2026-12-07
+
+### Correcciones en Ajustes
+- **Opciones que no se podían pulsar**: en Dictado › Motor, Pantallas › Frecuencia variable, Animaciones y el margen de
+  la imagen en imagen, las últimas opciones quedaban fuera. Ahora el selector pasa a dos filas cuando no caben.
+- **Textos cortados**: buscador del Centro de aplicaciones, flechas de los gestos, atajos largos, ejemplos de las
+  órdenes de voz y varias descripciones.
+- **Teclas legibles** en los atajos: Ñ, ´ y flechas en vez de `code:47`, `right`…
+- Las claves de Hyprland que salían bajo varios interruptores ahora solo se ven con «Detalles técnicos».
+- Se arreglan una tarjeta vacía en Plugins de Omarchy, enlaces que apuntaban a «Productividad» y la sección
+  «Predeterminadas e inicio», que salía cortada en la lista.
+
 ## [0.64.2] — 2026-12-06
 
 ### Mejoras

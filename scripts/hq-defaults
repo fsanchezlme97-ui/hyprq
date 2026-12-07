@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """hq-defaults — apps predeterminadas (xdg-mime / xdg-settings) y apps al iniciar sesión (XDG autostart).
-Lo usan Ajustes › Apps predeterminadas e inicio, la Bienvenida y autostart.lua.
+Lo usan Ajustes › Predeterminadas e inicio, la Bienvenida y autostart.lua.
 
   hq-defaults list                      roles → {"navegador": {"label","current","name","options":[[id,nombre]…]}, …}
   hq-defaults set <rol> <app.desktop>   la hace predeterminada para todos los tipos del rol

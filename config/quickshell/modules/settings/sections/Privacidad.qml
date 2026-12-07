@@ -247,7 +247,7 @@ RowLayout {
                 onGo: root.clean("Recientes borrados", "f=\"$HOME/.local/share/recently-used.xbel\"; [ -f \"$f\" ] && printf '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<xbel version=\"1.0\"/>\\n' > \"$f\"")
             }
             CleanRow {
-                label: "Historial del portapapeles"; sub: root.sec.cliphist ? "cliphist wipe · los fijados se conservan" : "cliphist no está instalado"
+                label: "Historial del portapapeles"; sub: root.sec.cliphist ? "los fijados se conservan" : "cliphist no está instalado"
                 enabled: !!root.sec.cliphist
                 onGo: root.clean("Portapapeles vaciado", "cliphist wipe")
             }

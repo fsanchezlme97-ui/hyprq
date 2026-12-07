@@ -149,9 +149,9 @@ RowLayout {
                 Txt { text: "Prueba aquí:"; muted: true; Layout.preferredWidth: 120 }
                 Field { Layout.fillWidth: true; icon: "keyboard"; placeholder: "Mantén pulsada una tecla…"; h: 30 }
             }
-            SwRow { label: "Bloq Num al iniciar"; sub: "input:numlock_by_default"; mono: true; key: "numlock"; def: true }
-            SwRow { label: "Bloq Mayús como Escape"; sub: "input:kb_options = caps:escape"; mono: true; key: "capsEscape"; def: false }
-            LinkRow { label: "Portapapeles"; value: "pegar al elegir, tamaño y caducidad"; section: "portapapeles"; sectionLabel: "Productividad"; target: "Guardar hasta" }
+            SwRow { label: "Bloq Num al iniciar"; tech: "input:numlock_by_default"; key: "numlock"; def: true }
+            SwRow { label: "Bloq Mayús como Escape"; tech: "input:kb_options = caps:escape"; key: "capsEscape"; def: false }
+            LinkRow { label: "Historial del portapapeles"; section: "portapapeles"; sectionLabel: "Enfoque › Portapapeles"; target: "Guardar hasta" }
         }
     }
 
@@ -178,7 +178,7 @@ RowLayout {
                 RowLayout {
                     anchors.fill: parent
                     spacing: 12
-                    Txt { Layout.fillWidth: true; text: br.modelData.desc || br.modelData.disp; color: br.modelData.desc ? Theme.t : Theme.tv }
+                    Txt { Layout.fillWidth: true; text: br.modelData.desc || br.modelData.disp; wrapMode: Text.WordWrap; maximumLineCount: 2; color: br.modelData.desc ? Theme.t : Theme.tv }
                     KeyCapture {
                         visible: br.canChange
                         value: br.modelData.keys

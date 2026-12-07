@@ -175,8 +175,8 @@ RowLayout {
                 onToggled: v => { if (v) Pkg.runInTerminal("sudo pacman -S --needed snap-pac", "snap-pac"); }
             }
             SwRow { label: "Punto de restauración antes de actualizar"; sub: "snapper · se puede volver atrás desde el arranque"; key: "updatesSnapshot"; def: true }
-            SwRow { label: "Incluir Flatpak"; sub: "flatpak update"; mono: true; key: "updatesFlatpak"; def: true; enabled: !!root.has["flatpak"] }
-            SwRow { label: "Firmware"; sub: root.has["fwupd"] ? "fwupdmgr" : "instala fwupd"; mono: true; key: "updatesFirmware"; def: true; enabled: !!root.has["fwupd"] }
+            SwRow { label: "Incluir Flatpak"; tech: "flatpak update"; key: "updatesFlatpak"; def: true; enabled: !!root.has["flatpak"] }
+            SwRow { label: "Firmware"; sub: root.has["fwupd"] ? "" : "instala fwupd"; tech: root.has["fwupd"] ? "fwupdmgr" : ""; key: "updatesFirmware"; def: true; enabled: !!root.has["fwupd"] }
         }
         // ---------- respaldo completo (scripts/hq-perfil respaldo / aplicar): llevarlo todo a otro equipo ----------
         Section {

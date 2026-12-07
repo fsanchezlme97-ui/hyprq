@@ -176,7 +176,7 @@ RowLayout {
         title: "Volumen por app"
         AudioStreams { Layout.fillWidth: true }
         Item { Layout.fillHeight: true; implicitHeight: 8 }
-        Txt { muted: true; size: 11.5; text: "Toca una barra para ajustar · PipeWire + WirePlumber" }
+        Txt { muted: true; size: 11.5; text: "Toca una barra para ajustar" }
     }
     Section {
         Layout.fillWidth: true

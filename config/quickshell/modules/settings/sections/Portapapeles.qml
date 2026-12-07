@@ -18,7 +18,7 @@ ColumnLayout {
     Section {
         Layout.fillWidth: true
         title: "Historial"
-        headerRight: Mono { text: "Super + V · cliphist" }
+        headerRight: Mono { text: "Super + V" }
         LabeledRow {
             label: "Guardar hasta"; labelWidth: 140
             hint: "lo fijado no cuenta"

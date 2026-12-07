@@ -18,7 +18,7 @@ Item {
     property bool badgeStrong: false
     default property alias trailing: tr.data
     Layout.fillWidth: true
-    implicitHeight: 54
+    implicitHeight: Math.max(54, col.implicitHeight + 14)
     Rectangle { visible: mr.separator; width: parent.width; height: 1; color: Theme.ov }
     RowLayout {
         anchors.fill: parent
@@ -32,6 +32,7 @@ Item {
             Icon { visible: mr.icon !== ""; anchors.centerIn: parent; name: mr.icon; size: 16; color: mr.lit ? Theme.pcText : Theme.tv }
         }
         ColumnLayout {
+            id: col
             Layout.fillWidth: true
             spacing: 1
             RowLayout {
@@ -49,7 +50,7 @@ Item {
                 }
                 Item { visible: mr.badge !== ""; Layout.fillWidth: true }
             }
-            Txt { Layout.fillWidth: true; text: mr.sub; muted: true; size: 11.5 }
+            Txt { Layout.fillWidth: true; text: mr.sub; muted: true; size: 11.5; wrapMode: Text.WordWrap; maximumLineCount: 2 }
         }
         Row { id: tr; spacing: 8; Layout.alignment: Qt.AlignVCenter }
     }

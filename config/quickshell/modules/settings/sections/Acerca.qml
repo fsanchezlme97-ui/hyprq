@@ -204,7 +204,7 @@ RowLayout {
         SwRow {
             separator: false
             label: "Detalles técnicos"
-            sub: "muestra en cada sección los comandos, servicios y claves de configuración que hay detrás (para depurar o tocar los archivos a mano)"
+            sub: "muestra los comandos y claves de configuración que hay detrás de cada ajuste"
             key: "settingsTech"; def: false
         }
     }

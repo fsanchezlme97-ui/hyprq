@@ -303,7 +303,7 @@ RowLayout {
         Layout.fillWidth: true
         title: "Efectos y rendimiento"
         LinkRow { label: "Calidad del desenfoque, efectos en juegos y con batería"; section: "animaciones"; sectionLabel: "Animaciones y efectos"; target: "Desenfoque y rendimiento" }
-        SwRow { label: "Pantalla de carga al entrar"; sub: "el frijolito y una barrita si el fondo y la barra tardan en cargar"; key: "startSplash"; def: true }
+        SwRow { label: "Pantalla de carga al entrar"; sub: "el logo y una barrita si el fondo y la barra tardan en cargar"; key: "startSplash"; def: true }
     }
     Section {
         Layout.fillWidth: true

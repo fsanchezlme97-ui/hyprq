@@ -108,7 +108,7 @@ RowLayout {
                 Pills { model: [[0.5, "0,5×"], [1, "1×"], [1.5, "1,5×"], [2, "2×"], [3, "3×"]]; current: Number(Settings.get("mouseScroll", 1)); onPicked: v => Settings.set("mouseScroll", v) }
             }
             SwRow { label: "Desplazamiento natural"; sub: "el contenido sigue a la rueda, como en el móvil"; key: "mouseNatural"; def: false }
-            SwRow { label: "Pegar con el botón central"; sub: "misc:middle_click_paste · pega lo último que seleccionaste"; key: "middlePaste"; def: true }
+            SwRow { label: "Pegar con el botón central"; sub: "pega lo último que seleccionaste"; tech: "misc:middle_click_paste"; key: "middlePaste"; def: true }
         }
         Section {
             Layout.fillWidth: true
@@ -194,10 +194,10 @@ RowLayout {
                 label: "Velocidad de desplazamiento"; labelWidth: 130
                 Pills { model: [[0.5, "0,5×"], [0.8, "0,8×"], [1, "1×"], [1.5, "1,5×"], [2, "2×"]]; current: Number(Settings.get("touchpadScrollFactor", 1)); onPicked: v => Settings.set("touchpadScrollFactor", v) }
             }
-            SwRow { label: "Tocar para hacer clic"; sub: "input:touchpad:tap_to_click"; mono: true; key: "tapToClick"; def: true }
+            SwRow { label: "Tocar para hacer clic"; tech: "input:touchpad:tap_to_click"; key: "tapToClick"; def: true }
             SwRow { label: "Tocar y arrastrar"; sub: "doble toque y desliza para arrastrar"; key: "tapAndDrag"; def: true; enabled: Settings.get("tapToClick", true) }
-            SwRow { label: "Desplazamiento natural"; sub: "input:touchpad:natural_scroll"; mono: true; key: "naturalScroll"; def: true }
-            SwRow { label: "Desactivar mientras escribes"; sub: "input:touchpad:disable_while_typing"; mono: true; key: "disableWhileTyping"; def: true }
+            SwRow { label: "Desplazamiento natural"; tech: "input:touchpad:natural_scroll"; key: "naturalScroll"; def: true }
+            SwRow { label: "Desactivar mientras escribes"; tech: "input:touchpad:disable_while_typing"; key: "disableWhileTyping"; def: true }
         }
 
         Section {
@@ -225,7 +225,7 @@ RowLayout {
                         anchors.fill: parent
                         spacing: 12
                         Rectangle { implicitWidth: 64; implicitHeight: 24; radius: 12; color: Theme.s4; Txt { anchors.centerIn: parent; text: g.modelData.fingers; size: 11.5; weight: Font.DemiBold } }
-                        Txt { Layout.preferredWidth: 34; text: g.modelData.dir; size: 15; horizontalAlignment: Text.AlignHCenter }
+                        Txt { Layout.preferredWidth: 44; text: g.modelData.dir; size: 15; horizontalAlignment: Text.AlignHCenter }
                         Item { Layout.fillWidth: true }
                         Txt { visible: !!g.modelData.fixed; text: g.modelData.fixed ?? ""; weight: Font.Medium }
                         Dropdown {

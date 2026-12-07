@@ -133,7 +133,7 @@ RowLayout {
         Section {
             Layout.fillWidth: true
             title: "Al conectar una unidad"
-            SwRow { separator: false; label: "Montar automáticamente"; sub: "memorias USB y tarjetas, en /run/media (udisks2)"; key: "devicesAutomount"; def: true }
+            SwRow { separator: false; label: "Montar automáticamente"; sub: "memorias USB y tarjetas, en /run/media"; key: "devicesAutomount"; def: true }
             SwRow { label: "Abrir al conectar"; sub: "abre la carpeta en el gestor de archivos"; key: "devicesOpenOnPlug"; def: false }
             SwRow { label: "Aviso con «Abrir» y «Expulsar»"; sub: "notificación al conectarla"; key: "devicesNotify"; def: true }
             SwRow { label: "Icono en la barra"; sub: "solo mientras haya alguna montada"; key: "devicesBarIcon"; def: true }
@@ -182,7 +182,7 @@ RowLayout {
                     spacing: 8
                     Rectangle { implicitWidth: 8; implicitHeight: 8; radius: 4; color: parent.ok ? Theme.p : Theme.ov }
                     Txt { text: parent.modelData[0]; weight: Font.DemiBold; font.family: Theme.mono; size: 12 }
-                    Txt { Layout.fillWidth: true; text: parent.ok ? parent.modelData[2] : "no instalado · " + parent.modelData[2]; muted: true; size: 11.5 }
+                    Txt { Layout.fillWidth: true; text: parent.ok ? parent.modelData[2] : "no instalado · " + parent.modelData[2]; muted: true; size: 11.5; wrapMode: Text.WordWrap; maximumLineCount: 2 }
                     Button { visible: !parent.ok; text: "Instalar"; h: 24; onClicked: root.install([parent.modelData[1]], "Descargas (" + parent.modelData[1] + ")") }
                 }
             }
@@ -244,7 +244,7 @@ RowLayout {
                 spacing: 8
                 Txt {
                     Layout.fillWidth: true
-                    text: "Las direcciones solo se guardan en tu equipo (~/.local/state/hyprq/downloads): cada descarga habla solo con su web, y la IA las ve solo si la dejas consultar el escritorio (Ajustes › IA)."
+                    text: "Las direcciones solo se guardan en tu equipo (~/.local/state/hyprq/downloads): cada descarga habla solo con su web, y la IA las ve solo si la dejas consultar el escritorio (Ajustes › Asistente de IA)."
                     muted: true; size: 11; wrapMode: Text.WordWrap; elide: Text.ElideNone
                 }
                 Button { text: "Borrar historial"; h: 26; onClicked: Downloads.clear() }

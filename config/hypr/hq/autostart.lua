@@ -27,7 +27,7 @@ hl.on("hyprland.start", function()
         -- hq-clip store aplica el tamaño, la caducidad y las apps privadas antes de pasarlo a cliphist.
         hl.exec_cmd("sh -c '[ \"$(jq -r .clipboardClearOnLogin " .. HF.user .. "/settings.json 2>/dev/null)\" = true ] && cliphist wipe; exec wl-paste --watch " .. HF.scripts .. "/hq-clip store'")
         -- Apps de inicio XDG (~/.config/autostart, /etc/xdg/autostart): Hyprland no las lanza solo.
-        -- Ajustes › Apps predeterminadas e inicio (autostartApps); hq-defaults evita las que chocan con el shell.
+        -- Ajustes › Predeterminadas e inicio (autostartApps); hq-defaults evita las que chocan con el shell.
         hl.exec_cmd("sh -c 'sleep 3; [ \"$(jq -r .autostartApps " .. HF.user .. "/settings.json 2>/dev/null)\" = false ] || exec " .. HF.scripts .. "/hq-defaults autostart-run'")
         -- Escritorio remoto por RDP (Ajustes › Escritorio remoto, rdpServer): hypr-rdp para entrar desde Windows
         hl.exec_cmd("sh -c 'sleep 6; exec " .. HF.scripts .. "/hq-remote rdp boot'")

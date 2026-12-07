@@ -54,6 +54,7 @@ ColumnLayout {
             Layout.fillWidth: true; h: 30; icon: ""
             readonly property var list: { const v = Settings.get("aiSensitiveWindows", null); return Array.isArray(v) ? v : []; }
             text: list.join(", ")
+            onTextChanged: if (!input.activeFocus) input.cursorPosition = 0   // se ve el principio de la lista, no la cola
             placeholder: "correo, banco, paypal… (separadas por comas; Intro para guardar)"
             onAccepted: Settings.set("aiSensitiveWindows", text.split(",").map(w => w.trim().toLowerCase()).filter(w => w !== ""))
         }

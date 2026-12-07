@@ -92,7 +92,7 @@ ColumnLayout {
     Section {
         Layout.fillWidth: true
         title: "Actualizaciones de hyprQ"
-        headerRight: Mono { text: root.upd ? (root.upd.current ?? root.upd.base ?? root.upd.rev) : "hq-update" }
+        headerRight: Mono { text: root.upd ? (root.upd.current ?? root.upd.base ?? root.upd.rev) : "" }
         Txt {
             Layout.fillWidth: true; wrapMode: Text.WordWrap
             visible: !!root.upd

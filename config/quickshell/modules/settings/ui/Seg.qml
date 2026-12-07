@@ -26,7 +26,11 @@ Rectangle {
             e.accepted = true;
         }
     }
-    implicitHeight: h
+    // Si las opciones no caben en una fila pasan a dos: las últimas quedaban fuera y no se podían pulsar
+    readonly property real need: { let w = 2; for (let i = 0; i < rep.count; i++) w += (rep.itemAt(i)?.textWidth ?? 0) + 12; return w; }
+    readonly property int rows: width > 0 && need > width + 1 ? 2 : 1
+    readonly property int cols: Math.max(1, Math.ceil(items.length / rows))
+    implicitHeight: h * rows
     Layout.maximumWidth: fill ? Number.POSITIVE_INFINITY : implicitWidth   // fill: false = tan ancho como sus etiquetas
     // ancho natural = suma de las etiquetas (no del reparto, que depende del ancho: sería un bucle)
     implicitWidth: { let w = 0; for (let i = 0; i < rep.count; i++) w += rep.itemAt(i)?.implicitWidth ?? 0; return w + 2; }
@@ -46,11 +50,12 @@ Rectangle {
         border.color: Theme.focusRing
     }
     readonly property var items: model.map(m => Array.isArray(m) ? { key: m[0], label: m[1] } : (typeof m === "object" ? m : { key: m, label: String(m) }))
-    RowLayout {
-        id: row
+    GridLayout {
         anchors.fill: parent
         anchors.margins: 1
-        spacing: 0
+        columns: root.cols
+        columnSpacing: 0
+        rowSpacing: 0
         Repeater {
             id: rep
             model: root.items
@@ -59,10 +64,11 @@ Rectangle {
                 required property var modelData
                 required property int index
                 readonly property bool on: root.current === modelData.key
+                readonly property real textWidth: lbl.implicitWidth
                 Layout.fillWidth: root.fill
                 Layout.fillHeight: true
                 // Todos los segmentos igual de anchos; uno con la etiqueta más larga solo crece lo que necesita
-                Layout.preferredWidth: root.fill ? Math.max(implicitWidth, (root.width - 2) / root.items.length) : implicitWidth
+                Layout.preferredWidth: root.fill ? Math.max(implicitWidth, (root.width - 2) / root.cols) : implicitWidth
                 Layout.minimumWidth: Math.min(implicitWidth, lbl.implicitWidth + 12)
                 implicitWidth: lbl.implicitWidth + 24
                 radius: root.pill || Theme.pill ? height / 2 : Theme.r(5)
@@ -70,7 +76,7 @@ Rectangle {
                 Behavior on color { ColorAnimation { duration: Theme.dur; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.ease } }
                 StateLayer { radius: seg.radius; hovered: ma.containsMouse && !seg.on; pressed: ma.pressed }
                 Rectangle {   // separador entre segmentos
-                    visible: seg.index > 0 && !seg.on && root.current !== root.items[seg.index - 1]?.key && !root.pill && !Theme.pill
+                    visible: seg.index % root.cols > 0 && !seg.on && root.current !== root.items[seg.index - 1]?.key && !root.pill && !Theme.pill
                     width: 1; height: parent.height; color: Theme.ov
                 }
                 Txt {

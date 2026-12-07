@@ -176,7 +176,7 @@ RowLayout {
                     onPicked: k => Settings.set("weekStart", k)
                 }
             }
-            LinkRow { label: "Calendarios .ics y alarmas"; section: "agenda"; sectionLabel: "Productividad"; target: "Calendarios (.ics)" }
+            LinkRow { label: "Calendarios .ics y alarmas"; section: "agenda"; sectionLabel: "Enfoque › Agenda"; target: "Calendarios (.ics)" }
         }
         // Relojes del mundo (services/WorldClock.qml: worldClocks [[nombre, zona], …]); se ven en la agenda y
         // al pasar el cursor por la hora de la barra. Búsqueda por ciudad, país (en español) o zona, sin tildes.
@@ -302,7 +302,7 @@ RowLayout {
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.ov }
             LabeledRow {
                 label: "Idioma del sistema"; labelWidth: 140
-                hint: "localectl · login"
+                hint: "pantalla de login"
                 Dropdown {
                     model: root.locales.map(l => [l, root.langName(l)])
                     current: root.sysLang

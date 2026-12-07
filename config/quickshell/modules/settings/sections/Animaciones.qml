@@ -116,10 +116,10 @@ ColumnLayout {
                     ninguno: "sin borde; las sombras separan las ventanas."
                 })[Settings.get("activeBorder", "sutil")] ?? ""
             }
-            SwRow { label: "Atenuar ventanas inactivas"; sub: "oscurece un poco las que no tienen el foco · decoration.dim_inactive"; key: "dimInactive" }
+            SwRow { label: "Atenuar ventanas inactivas"; sub: "oscurece un poco las que no tienen el foco"; tech: "decoration.dim_inactive"; key: "dimInactive" }
             LabeledRow {
                 label: "Sin foco"; labelWidth: 80
-                hint: "opacidad de las ventanas inactivas"
+                hint: "ventanas inactivas"
                 Seg {
                     model: [[0, "Automática"], [1, "Opacas"], [0.92, "92 %"], [0.85, "85 %"]]
                     current: Settings.get("inactiveOpacity", 0)
